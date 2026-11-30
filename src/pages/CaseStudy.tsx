@@ -74,18 +74,46 @@ const CaseStudy = () => {
                 ))}
               </div>
 
-              {project.url && (
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="group mt-7 inline-flex items-center gap-3 rounded-full border border-gray-300 py-2 pl-5 pr-2 text-sm font-medium text-gray-900 transition-colors duration-200 hover:border-gray-900"
-                >
-                  {project.urlLabel ?? "Open"}
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 text-white transition-transform duration-200 ease-out group-hover:-rotate-45">
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </span>
-                </a>
+              {(project.url || project.store?.play || project.store?.apple) && (
+                <div className="mt-7 flex flex-wrap items-center gap-3">
+                  {project.url && (
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="group inline-flex items-center gap-3 rounded-full border border-gray-300 py-2 pl-5 pr-2 text-sm font-medium text-gray-900 transition-colors duration-200 hover:border-gray-900"
+                    >
+                      {project.urlLabel ?? "Open"}
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 text-white transition-transform duration-200 ease-out group-hover:-rotate-45">
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </span>
+                    </a>
+                  )}
+
+                  {project.store?.play && (
+                    <a
+                      href={project.store.play}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="group inline-flex items-center gap-2 rounded-full border border-gray-300 py-2.5 pl-5 pr-4 font-mono text-[10px] uppercase tracking-[0.16em] text-gray-600 transition-colors duration-200 hover:border-gray-900 hover:text-gray-900"
+                    >
+                      Google Play
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 ease-out group-hover:-rotate-45" />
+                    </a>
+                  )}
+
+                  {project.store?.apple && (
+                    <a
+                      href={project.store.apple}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="group inline-flex items-center gap-2 rounded-full border border-gray-300 py-2.5 pl-5 pr-4 font-mono text-[10px] uppercase tracking-[0.16em] text-gray-600 transition-colors duration-200 hover:border-gray-900 hover:text-gray-900"
+                    >
+                      App Store
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 ease-out group-hover:-rotate-45" />
+                    </a>
+                  )}
+                </div>
               )}
             </div>
           </div>

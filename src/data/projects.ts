@@ -21,6 +21,14 @@ export type Project = {
   stack: string[];
   url?: string;
   urlLabel?: string;
+  /**
+   * Store listings, present only where the listing itself answered 200.
+   * A package id from a build file is not a listing — it has to resolve.
+   */
+  store?: {
+    play?: string;
+    apple?: string;
+  };
 };
 
 export const PROJECTS: Project[] = [
@@ -111,6 +119,9 @@ export const PROJECTS: Project[] = [
     stack: ["TanStack Start", "Supabase", "Maps"],
     url: "https://myconferencecompanion.com.ng",
     urlLabel: "Open the app",
+    store: {
+      play: "https://play.google.com/store/apps/details?id=com.orivonedge.conferencecompanion",
+    },
   },
   {
     slug: "visapaper",
