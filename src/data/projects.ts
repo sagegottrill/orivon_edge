@@ -21,6 +21,10 @@ export type Project = {
   stack: string[];
   url?: string;
   urlLabel?: string;
+  /** Who it is actually for, in one line. Not "users" — the person and the situation. */
+  audience?: string;
+  /** Screenshot of the running product, in `public/projects/`. Only where it was captured. */
+  screenshot?: string;
   /**
    * Store listings, present only where the listing itself answered 200.
    * A package id from a build file is not a listing — it has to resolve.
@@ -50,6 +54,9 @@ export const PROJECTS: Project[] = [
     stack: ["Web", "Android", "Offline-first"],
     url: "https://www.ndeputa.com",
     urlLabel: "Visit ndeputa.com",
+    audience:
+      "A shop owner or branch manager running stock, sales and customer credit across one or more shops — often on a connection that drops mid-transaction.",
+    screenshot: "/projects/ndeputa.png",
   },
   {
     slug: "swetbox",
@@ -119,6 +126,8 @@ export const PROJECTS: Project[] = [
     stack: ["TanStack Start", "Supabase", "Maps"],
     url: "https://myconferencecompanion.com.ng",
     urlLabel: "Open the app",
+    audience:
+      "A delegate at NSE Conference 2026, on conference wifi, deciding which session to walk to next.",
     store: {
       play: "https://play.google.com/store/apps/details?id=com.orivonedge.conferencecompanion",
     },
@@ -139,6 +148,9 @@ export const PROJECTS: Project[] = [
     stack: ["Web", "Mobile", "Payments"],
     url: "https://visapaper.com",
     urlLabel: "Visit visapaper.com",
+    audience:
+      "A Nigerian traveller filing a visa for one of 70+ destinations, who needs to know what the mission requires and where their file has reached.",
+    screenshot: "/projects/visapaper.png",
   },
   {
     slug: "nasholi",

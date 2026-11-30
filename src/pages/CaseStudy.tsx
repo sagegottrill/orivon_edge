@@ -57,6 +57,15 @@ const CaseStudy = () => {
               <p className="mt-7 max-w-[36rem] text-[clamp(1.05rem,1.8vw,1.3rem)] leading-relaxed tracking-[-0.01em] text-gray-700">
                 {project.tagline}
               </p>
+
+              {project.audience && (
+                <div className="mt-8 max-w-[34rem] border-t border-gray-200 pt-5">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-gray-400">
+                    Who it is for
+                  </p>
+                  <p className="mt-2 text-[15px] leading-relaxed text-gray-600">{project.audience}</p>
+                </div>
+              )}
             </div>
 
             <div className="border-t border-gray-200 pt-6 lg:border-t-0 lg:pt-0">
@@ -119,6 +128,22 @@ const CaseStudy = () => {
           </div>
         </div>
       </section>
+
+      {project.screenshot && (
+        <section className="pb-14 lg:pb-20">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+            <img
+              src={project.screenshot}
+              alt={`${project.name} in production`}
+              loading="lazy"
+              className="block max-h-[30rem] w-full border border-gray-200 object-cover object-top"
+            />
+            <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-gray-400">
+              The product as it runs today
+            </p>
+          </div>
+        </section>
+      )}
 
       <section className="bg-[#0a0a0a] py-16 text-white lg:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
