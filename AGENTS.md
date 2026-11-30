@@ -52,6 +52,26 @@ npm run build                           # → dist/
 Production is Vercel, project `orivon-edge`, aliased to `www.orivonedge.com`.
 There is a local deploy token at `.vercel-token` (gitignored).
 
+## Read the memory before you touch anything
+
+The durable record lives on this machine, not in a chat window:
+
+```bash
+node "C:/Users/Administrator/Pictures/ORIVON EDGE/dragons_layer/tools/memory.mjs" context
+```
+
+- `dragons_layer/memory/PROFILE.md` — the stable facts (who, how we work, standing decisions).
+- `dragons_layer/memory/log.jsonl` — what changed and why, append-only and greppable.
+- **Before you finish a session, write the entry:** `... memory.mjs add "what changed and why" --project <name> --kind decision|work|todo`. If it is not in the log, the next session starts blind — which is the exact failure the owner keeps hitting.
+
+## These projects are independent
+
+Every project folder is its own repository, its own deploy and its own database.
+Nothing here is consolidated or "moved into HQ" to tidy up: `Pictures/ORIVON EDGE/HQ`
+is the studio's public website, and `dragons_layer` holds shared tooling. Client work
+belongs to its client; products belong to ORIVON EDGE. Cross-project changes get
+proposed one repo at a time, never swept up in one commit.
+
 ## Where the rest of the work lives
 
 `C:\Users\Administrator\Music\Prrojects` holds the client and product builds
