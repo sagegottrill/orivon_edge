@@ -35,6 +35,8 @@ Live at **https://www.orivonedge.com** (apex redirects to `www`).
 | `/` | `src/pages/Home.tsx` | Rebuilt. Hero, About, stats band, partner strip, mission quote, programmes, contact block, footer. |
 | `/core-skills-track` | `src/pages/CoreSkillsTrack.tsx` | Rebuilt. Editorial hero, curriculum rows, benefits, apply form, footer. |
 | `/corporate-track` | `src/pages/CorporateTrack.tsx` | Rebuilt, same structure as above. |
+| `/projects` | `src/pages/Projects.tsx` | New (29 Nov 2026). The index: 12 projects, each row to a case study. |
+| `/projects/:slug` | `src/pages/CaseStudy.tsx` | New. One template for every project; content from `src/data/projects.ts`. |
 | `/join-hub` | `src/pages/JoinHub.tsx` | Rebuilt. Split hero + hairline form, ten fields. |
 | `/company` | `src/pages/Company.tsx` | Company register block. Restyled type/palette only. |
 | `/privacy` | `src/pages/Privacy.tsx` | Long-form policy. Restyled only; copy is owner-reviewed (see §7). |
@@ -140,6 +142,7 @@ Oldest first. Every one of these is a commit; `git log` has the detail.
 | `56703f9` | JoinHub hero and form rebuilt (blue badge and bordered card gone). |
 | `3e2e53d` | Footer rebuilt everywhere: mono labels, hairlines, blue links gone. |
 | `b0a4685` | Colour restored: the partner logos were being greyed by a CSS filter; programmes section moved to white with the blue accent. |
+| — | **Projects system added** (29 Nov 2026). The five-figure trust band is gone from the home page, replaced by `ProjectsCarousel` — a scroll-snap rail of 12 projects that drifts, pauses on hover/focus and respects reduced motion. Each card opens `/projects/:slug`; `/projects` indexes them all; nav, per-route metadata and sitemap updated. Copy for each project comes from the project's own live site; **Ndepụta** keeps its dot (U+1EE5). VisaPaper's old 11-logo partner strip is untouched — the organisation names were never supplied. |
 
 ## 6. Open items on the site
 
@@ -148,9 +151,8 @@ Not done, in rough priority order:
 1. **Submit-success screens** on `/join-hub`, `/core-skills-track`,
    `/corporate-track` still use the old language: their own nav bar, a green tick
    in a circle, and a blue button. This is the last legacy surface on the site.
-2. **Two dead anchors in the home footer.** Quick Links has `Services → #services`
-   and `Ventures → #ventures`. Neither section exists any more, so both links do
-   nothing. Needs a decision from the owner, not a guess.
+2. ~~**Two dead anchors in the home footer.**~~ Fixed 29 Nov 2026: `Services`
+   became `Programmes → #programmes` and `Ventures` became `Projects → /projects`.
 3. **The hero photograph is black and white in the source file.** Verified against
    the original `1.jpg` in git history (saturation ≈ 0). Not a styling bug. A
    colour hero means a different photograph.

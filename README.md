@@ -17,6 +17,8 @@ Live: **https://www.orivonedge.com**
 | `/` | Hero, about, stats, partners, mission, programmes, contact |
 | `/core-skills-track` | Programme detail + application form |
 | `/corporate-track` | Programme detail + enrolment form |
+| `/projects` | Project index — one case study per project |
+| `/projects/:slug` | Case study (data in `src/data/projects.ts`) |
 | `/join-hub` | Innovation-hub application |
 | `/company` | Company register details |
 | `/privacy` | Privacy policy |

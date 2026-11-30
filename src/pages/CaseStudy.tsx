@@ -1,0 +1,159 @@
+import { Link, useParams } from "react-router-dom";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import SiteNav from "../components/SiteNav";
+import CompanyFooter from "../components/CompanyFooter";
+import { COMPANY } from "../lib/company";
+import { PROJECTS, findProject } from "../data/projects";
+import NotFound from "./NotFound";
+
+/**
+ * One project, in full.
+ *
+ * The template is deliberately short: what it is, what was built, what it runs
+ * on, and where it lives. Every string comes from `src/data/projects.ts`, so a
+ * new project is one entry there — no page to hand-write.
+ */
+const CaseStudy = () => {
+  const { slug } = useParams<{ slug: string }>();
+  const project = findProject(slug);
+
+  if (!project) return <NotFound />;
+
+  const index = PROJECTS.findIndex((p) => p.slug === project.slug);
+  const next = PROJECTS[(index + 1) % PROJECTS.length];
+
+  return (
+    <div className="min-h-screen bg-white">
+      <SiteNav />
+
+      <section className="pt-16">
+        <div className="mx-auto max-w-7xl px-5 pt-10 sm:px-8 lg:px-10">
+          <Link
+            to="/projects"
+            className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-gray-400 transition-colors hover:text-gray-900"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            All projects
+          </Link>
+        </div>
+
+        <div className="mx-auto max-w-7xl px-5 pb-14 pt-10 sm:px-8 lg:px-10 lg:pb-20 lg:pt-14">
+          <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-20">
+            <div>
+              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-gray-400">
+                {project.sector} · {project.year}
+              </span>
+
+              <h1 className="mt-6 text-[clamp(2.3rem,5.4vw,3.9rem)] font-medium leading-[1.02] tracking-[-0.035em] text-gray-900">
+                {project.name}
+              </h1>
+
+              {project.client && (
+                <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.18em] text-gray-400">
+                  For {project.client}
+                </p>
+              )}
+
+              <p className="mt-7 max-w-[36rem] text-[clamp(1.05rem,1.8vw,1.3rem)] leading-relaxed tracking-[-0.01em] text-gray-700">
+                {project.tagline}
+              </p>
+            </div>
+
+            <div className="border-t border-gray-200 pt-6 lg:border-t-0 lg:pt-0">
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-gray-400">
+                Stack
+              </p>
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {project.stack.map((s) => (
+                  <span
+                    key={s}
+                    className="rounded-full border border-gray-200 px-3 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.14em] text-gray-500"
+                  >
+                    {s}
+                  </span>
+                ))}
+              </div>
+
+              {project.url && (
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="group mt-7 inline-flex items-center gap-3 rounded-full border border-gray-300 py-2 pl-5 pr-2 text-sm font-medium text-gray-900 transition-colors duration-200 hover:border-gray-900"
+                >
+                  {project.urlLabel ?? "Open"}
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 text-white transition-transform duration-200 ease-out group-hover:-rotate-45">
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </span>
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#0a0a0a] py-16 text-white lg:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+            <div>
+              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40">
+                // Overview
+              </span>
+              <p className="mt-6 max-w-[30rem] text-[16px] leading-relaxed text-white/65">
+                {project.summary}
+              </p>
+            </div>
+
+            <div>
+              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40">
+                // What we built
+              </span>
+              <ul className="mt-6 border-t border-white/10">
+                {project.built.map((line) => (
+                  <li
+                    key={line}
+                    className="border-b border-white/10 py-4 text-[15px] leading-relaxed text-white/70"
+                  >
+                    {line}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-gray-200 py-14">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <Link
+            to={`/projects/${next.slug}`}
+            className="group flex items-center justify-between gap-6"
+          >
+            <span>
+              <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-gray-400">
+                Next project
+              </span>
+              <span className="mt-2 block text-[clamp(1.4rem,3vw,2.2rem)] font-medium tracking-[-0.02em] text-gray-900 transition-colors duration-200 group-hover:text-blue-600">
+                {next.name}
+              </span>
+            </span>
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gray-300 text-gray-900 transition-all duration-300 ease-out group-hover:border-gray-900 group-hover:-rotate-45">
+              <ArrowUpRight className="h-4 w-4" />
+            </span>
+          </Link>
+        </div>
+      </section>
+
+      <footer className="border-t border-white/10 bg-[#0a0a0a] py-14 text-white">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <CompanyFooter />
+          <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.18em] text-white/30">
+            © 2025 {COMPANY.displayName}. All Rights Reserved
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default CaseStudy;

@@ -17,6 +17,7 @@ import { Menu, X, ArrowUpRight } from "lucide-react";
 const ITEMS = [
   { label: "About", to: "/#about" },
   { label: "Programmes", to: "/#programmes" },
+  { label: "Projects", to: "/projects" },
   { label: "Company", to: "/company" },
   { label: "Contact", to: "/contact" },
 ];
@@ -267,7 +268,7 @@ const SiteNav = ({ variant = "light" }: { variant?: "light" | "dark" | "hero" })
             </span>
           </Link>
 
-          <div className="hidden items-center gap-8 md:flex">
+          <div className="hidden items-center gap-7 md:flex">
             {ITEMS.map((item) => {
               const active = isActive(item.to);
               return (

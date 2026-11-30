@@ -8,6 +8,8 @@ import CoreSkillsTrack from "./pages/CoreSkillsTrack";
 import CorporateTrack from "./pages/CorporateTrack";
 import JoinHub from "./pages/JoinHub";
 import Company from "./pages/Company";
+import Projects from "./pages/Projects";
+import CaseStudy from "./pages/CaseStudy";
 import Privacy from "./pages/Privacy";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
@@ -27,6 +29,8 @@ const App = () => {
             <Route path="/" element={<Home />} />
             <Route path="/core-skills-track" element={<CoreSkillsTrack />} />
             <Route path="/corporate-track" element={<CorporateTrack />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/projects/:slug" element={<CaseStudy />} />
             <Route path="/join-hub" element={<JoinHub />} />
             <Route path="/company" element={<Company />} />
             <Route path="/privacy" element={<Privacy />} />

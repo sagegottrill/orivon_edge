@@ -1,31 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { ArrowUpRight, Instagram, Linkedin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import CompanyFooter from "../components/CompanyFooter";
 import SiteNav from "../components/SiteNav";
 import Hero from "../components/Hero";
+import ProjectsCarousel from "../components/ProjectsCarousel";
 import { COMPANY } from "../lib/company";
 
-
-const CountUp: React.FC<{ end: number; duration?: number; suffix?: string }> = ({ end, duration = 2000, suffix = '' }) => {
-    const [count, setCount] = useState(0);
-
-    useEffect(() => {
-        let startTime: number | null = null;
-        const animate = (currentTime: number) => {
-            if (!startTime) startTime = currentTime;
-            const progress = Math.min((currentTime - startTime) / duration, 1);
-            setCount(Math.floor(progress * end));
-
-            if (progress < 1) {
-                requestAnimationFrame(animate);
-            }
-        };
-        requestAnimationFrame(animate);
-    }, [end, duration]);
-
-    return <span>{count.toLocaleString()}{suffix}</span>;
-};
 
 const PARTNERS = [
   { src: "/partners/bictda.webp", alt: "BICTDA" },
@@ -123,43 +104,7 @@ const Home: React.FC = () => {
                 </div>
             </section>
 
-            {/* Trust Metrics */}
-            <section className="bg-[#0a0a0a] py-16 text-white lg:py-20">
-                <div className="max-w-7xl mx-auto px-6 lg:px-8">
-                    <div className="grid grid-cols-2 gap-x-8 gap-y-12 text-center md:grid-cols-5 md:gap-6">
-                        <div>
-                            <div className="text-[clamp(2.5rem,4.6vw,3.75rem)] font-light leading-none tracking-[-0.03em] text-white tabular-nums">
-                                <CountUp end={150} suffix="+" />
-                            </div>
-                            <p className="mx-auto mt-3 max-w-[12rem] font-mono text-[10px] uppercase leading-[1.5] tracking-[0.2em] text-white/45">Students Trained</p>
-                        </div>
-                        <div>
-                            <div className="text-[clamp(2.5rem,4.6vw,3.75rem)] font-light leading-none tracking-[-0.03em] text-white tabular-nums">
-                                <CountUp end={5} suffix="+" />
-                            </div>
-                            <p className="mx-auto mt-3 max-w-[12rem] font-mono text-[10px] uppercase leading-[1.5] tracking-[0.2em] text-white/45">Startups Incubated</p>
-                        </div>
-                        <div>
-                            <div className="text-[clamp(2.5rem,4.6vw,3.75rem)] font-light leading-none tracking-[-0.03em] text-white tabular-nums">
-                                <CountUp end={5000} suffix="+" />
-                            </div>
-                            <p className="mx-auto mt-3 max-w-[12rem] font-mono text-[10px] uppercase leading-[1.5] tracking-[0.2em] text-white/45">Youth Empowered Across Ventures</p>
-                        </div>
-                        <div>
-                            <div className="text-[clamp(2.5rem,4.6vw,3.75rem)] font-light leading-none tracking-[-0.03em] text-white tabular-nums">
-                                <CountUp end={20000} suffix="+" />
-                            </div>
-                            <p className="mx-auto mt-3 max-w-[12rem] font-mono text-[10px] uppercase leading-[1.5] tracking-[0.2em] text-white/45">Users Across Platforms</p>
-                        </div>
-                        <div>
-                            <div className="text-[clamp(2.5rem,4.6vw,3.75rem)] font-light leading-none tracking-[-0.03em] text-white tabular-nums">
-                                <CountUp end={10} suffix="+" />
-                            </div>
-                            <p className="mx-auto mt-3 max-w-[12rem] font-mono text-[10px] uppercase leading-[1.5] tracking-[0.2em] text-white/45">Global Partners</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
+            <ProjectsCarousel />
 
             {/* Trusted By Section */}
             <section className="border-y border-gray-200 bg-white py-16 lg:py-20">
@@ -422,17 +367,26 @@ const Home: React.FC = () => {
                             <ul className="mt-3 border-t border-white/10">
                                 {[
                                     ["About", "#about"],
-                                    ["Services", "#services"],
-                                    ["Ventures", "#ventures"],
+                                    ["Programmes", "#programmes"],
+                                    ["Projects", "/projects"],
                                     ["Contact", "#contact"],
                                 ].map(([label, href]) => (
                                     <li key={label} className="border-b border-white/10">
-                                        <a
-                                            href={href}
-                                            className="block py-2.5 text-[14px] text-white/55 transition-colors hover:text-white"
-                                        >
-                                            {label}
-                                        </a>
+                                        {href.startsWith("/") ? (
+                                            <Link
+                                                to={href}
+                                                className="block py-2.5 text-[14px] text-white/55 transition-colors hover:text-white"
+                                            >
+                                                {label}
+                                            </Link>
+                                        ) : (
+                                            <a
+                                                href={href}
+                                                className="block py-2.5 text-[14px] text-white/55 transition-colors hover:text-white"
+                                            >
+                                                {label}
+                                            </a>
+                                        )}
                                     </li>
                                 ))}
                             </ul>

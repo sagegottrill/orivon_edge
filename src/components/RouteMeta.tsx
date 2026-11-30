@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { findProject } from "../data/projects";
 
 /**
  * Per-route title, description and canonical URL.
@@ -25,6 +26,11 @@ const ROUTES: Record<string, { title: string; description: string }> = {
     title: "Corporate Track — professional development and remote work | Orivon Edge",
     description:
       "Professional development for corporate roles and international remote work opportunities, run by Orivon Edge Ltd.",
+  },
+  "/projects": {
+    title: "Projects — platforms built and shipped | Orivon Edge",
+    description:
+      "Client platforms, products and internal tools built by Orivon Edge, each with a case study: what it does, what was built and where it runs.",
   },
   "/join-hub": {
     title: "Join the Hub — incubation, mentorship and partnerships | Orivon Edge",
@@ -64,7 +70,13 @@ const RouteMeta = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const meta = ROUTES[pathname] ?? ROUTES["/"];
+    const project = pathname.startsWith("/projects/")
+      ? findProject(pathname.slice("/projects/".length))
+      : undefined;
+
+    const meta = project
+      ? { title: `${project.name} — ${project.sector} | Orivon Edge`, description: project.tagline }
+      : ROUTES[pathname] ?? ROUTES["/"];
     const url = SITE + (pathname === "/" ? "/" : pathname);
 
     document.title = meta.title;
