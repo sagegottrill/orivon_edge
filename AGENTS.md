@@ -1,0 +1,60 @@
+# Working in HQ — read this first
+
+This is the Orivon Edge headquarters: the public site for **ORIVON EDGE LTD
+(RC 9135897)**, a venture studio and innovation hub in Maiduguri, Nigeria, and
+the place the studio's own story is maintained.
+
+`README.md` describes the pages. **`HANDOVER.md` is the full record** — state,
+design system, open items, and the VisaPaper / Apple thread. This file is the
+short entry point so a new session starts correctly instead of guessing.
+
+## Before you write any code
+
+1. **Read `HANDOVER.md` §4 — the design system.** Near-black canvas
+   (`#0a0a0a`), hairlines instead of borders, mono labels, Inter for body, one
+   blue accent (`blue-600` / `blue-400`). No shadows, no gradients, no second
+   accent colour, no rounded "card" look. This is settled; do not re-invent it.
+
+2. **Use the studio's toolbox before building anything.** It lives beside this
+   folder at `../dragons_layer`:
+   - `skills/sage-web-builder/SKILL.md` — the page-building skill (study real
+     designs → spec → build → **mandatory screenshot-and-fix loop** against its
+     rubric). If you are building or redesigning a page, follow it. Do not
+     hand-roll a layout and call it done.
+   - `tools/intake.mjs` — when a link or tool arrives, run
+     `node tools/intake.mjs <url> --note "why"`; it routes the drop itself.
+   - `catalog.json` — the vault. Search it before adding a dependency.
+   - `forge/` — already-built tools (clipper, films, lair-console, scout).
+
+3. **Copy is the owner's.** No invented locations, dates, client names,
+   metrics, testimonials or partner names. Numbers come from the project's own
+   published copy (labelled as such) or from a measurement you ran.
+
+4. **The product name is `Ndepụta`** — with U+1EE5. Not "Ndeputa" in prose.
+
+## Rules that have already caused real damage
+
+- **Never commit secrets.** Vercel tokens, `.env`, Appwrite/Supabase keys and
+  keystores stay out of git. HQ's `.gitignore` covers `.env*` and
+  `.vercel-token`; keep it that way.
+- **Deploying is a separate, explicit decision.** Build and verify locally;
+  do not push to production because a change looks finished.
+- **Never claim a page "looks right" without looking at it.** Screenshot it, or
+  say plainly that it was not viewed.
+
+## Ship it
+
+```bash
+npx tsc -p tsconfig.app.json --noEmit   # typecheck, must be clean
+npm run build                           # → dist/
+```
+
+Production is Vercel, project `orivon-edge`, aliased to `www.orivonedge.com`.
+There is a local deploy token at `.vercel-token` (gitignored).
+
+## Where the rest of the work lives
+
+`C:\Users\Administrator\Music\Prrojects` holds the client and product builds
+(VisaPaper, CarCelerate, KIUTH, Ndepụta, DIMA, IFRS 9, SLA …). It has its own
+`AGENTS.md` with the folder → repo → live-domain map and the backup rules.
+Read that before touching any of those projects.
