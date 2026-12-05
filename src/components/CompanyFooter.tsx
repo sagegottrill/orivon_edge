@@ -24,6 +24,9 @@ const CompanyFooter = () => {
           <Link to={COMPANY.contactPage} className={linkClass}>
             Contact &amp; support
           </Link>
+          <Link to={COMPANY.deletionPage} className={linkClass}>
+            Delete account or data
+          </Link>
         </p>
       </div>
 

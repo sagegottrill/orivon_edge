@@ -11,6 +11,7 @@ import Company from "./pages/Company";
 import Projects from "./pages/Projects";
 import CaseStudy from "./pages/CaseStudy";
 import Privacy from "./pages/Privacy";
+import AccountDeletion from "./pages/AccountDeletion";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 import ScrollToTop from "@/components/ScrollToTop";
@@ -34,6 +35,12 @@ const App = () => {
             <Route path="/join-hub" element={<JoinHub />} />
             <Route path="/company" element={<Company />} />
             <Route path="/privacy" element={<Privacy />} />
+            {/* /delete-account and /delete-data are the paths VisaPaper and the
+                store listings already use; they render the same page so a link
+                from either never 404s. */}
+            <Route path="/account-deletion" element={<AccountDeletion />} />
+            <Route path="/delete-account" element={<AccountDeletion />} />
+            <Route path="/delete-data" element={<AccountDeletion />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

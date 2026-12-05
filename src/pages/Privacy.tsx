@@ -55,7 +55,7 @@ const Privacy = () => {
           Legal
         </p>
         <h1 className="text-[clamp(1.8rem,3.6vw,2.6rem)] md:text-[clamp(2.1rem,4.6vw,3.4rem)] font-medium mb-4">Privacy policy</h1>
-        <p className="text-gray-500 mb-10">Last updated: 27 November 2026 · Version 1.0</p>
+        <p className="text-gray-500 mb-10">Last updated: 5 December 2026 · Version 1.1</p>
 
         <P>
           This policy explains what personal data Orivon Edge collects, why we collect
@@ -103,6 +103,16 @@ const Privacy = () => {
           Where an application publishes its own detailed notice, that notice applies to
           the data it handles, and this policy applies alongside it. VisaPaper's notice is
           at <A href="https://www.visapaper.com/privacy-policy">visapaper.com/privacy-policy</A>.
+        </P>
+        <P>
+          Deleting an account, or the data behind it, has its own route:{" "}
+          <Link
+            to="/account-deletion"
+            className="text-blue-400 underline underline-offset-4 hover:text-blue-300"
+          >
+            Delete your account and data
+          </Link>{" "}
+          sets out how to ask, what is removed, what has to be kept, and how long it takes.
         </P>
 
         <H2>3. Information we collect</H2>
@@ -329,7 +339,15 @@ const Privacy = () => {
             call +234 916 700 2222. The request is free, we confirm it within two working
             days, and it is completed within 30 days, removing the account, the application
             record and the uploaded documents. The same steps are published at{" "}
-            <A href="https://www.visapaper.com/delete-data">visapaper.com/delete-data</A>.
+            <A href="https://www.visapaper.com/delete-data">visapaper.com/delete-data</A>{" "}
+            and on this site at{" "}
+            <Link
+              to="/account-deletion"
+              className="text-blue-400 underline underline-offset-4 hover:text-blue-300"
+            >
+              orivonedge.com/account-deletion
+            </Link>
+            .
           </p>
         </div>
 
@@ -389,6 +407,9 @@ const Privacy = () => {
           </Link>
           <Link to="/company" className="text-white/55 underline decoration-white/20 underline-offset-4 transition-colors hover:text-white">
             Company information
+          </Link>
+          <Link to="/account-deletion" className="text-white/55 underline decoration-white/20 underline-offset-4 transition-colors hover:text-white">
+            Delete account or data
           </Link>
           <Link to="/" className="text-white/35 transition-colors hover:text-white">
             Back to home

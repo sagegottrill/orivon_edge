@@ -120,6 +120,9 @@ const Contact = () => {
           <Link to="/company" className="text-white/55 underline decoration-white/20 underline-offset-4 transition-colors hover:text-white">
             Company information
           </Link>
+          <Link to="/account-deletion" className="text-white/55 underline decoration-white/20 underline-offset-4 transition-colors hover:text-white">
+            Delete account or data
+          </Link>
           <Link to="/" className="text-white/35 transition-colors hover:text-white">
             Back to home
           </Link>

@@ -47,6 +47,21 @@ const ROUTES: Record<string, { title: string; description: string }> = {
     description:
       "What personal data Orivon Edge Ltd collects, why, who it is shared with, how long it is kept, and how to ask for a copy or deletion.",
   },
+  "/account-deletion": {
+    title: "Delete your account and data — Orivon Edge Ltd",
+    description:
+      "How to ask VisaPaper to delete your account or your data, what is deleted, what is kept and for how long, and who to contact.",
+  },
+  "/delete-account": {
+    title: "Delete your account and data — Orivon Edge Ltd",
+    description:
+      "How to ask VisaPaper to delete your account or your data, what is deleted, what is kept and for how long, and who to contact.",
+  },
+  "/delete-data": {
+    title: "Delete your account and data — Orivon Edge Ltd",
+    description:
+      "How to ask VisaPaper to delete your account or your data, what is deleted, what is kept and for how long, and who to contact.",
+  },
   "/contact": {
     title: "Contact and support — Orivon Edge Ltd",
     description:

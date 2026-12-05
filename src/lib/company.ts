@@ -51,5 +51,6 @@ export const COMPANY = {
 
   companyPage: "/company",
   privacyPage: "/privacy",
+  deletionPage: "/account-deletion",
   contactPage: "/contact",
 } as const;
