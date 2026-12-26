@@ -22,6 +22,13 @@ const PARTNERS = [
   { src: "/partners/ss.webp", alt: "Partner logo" },
 ];
 
+const SERVICES = [
+  { label: "Tech Training", to: "/core-skills-track" },
+  { label: "Startup Incubation", to: "/join-hub" },
+  { label: "Custom Development", to: "/projects" },
+  { label: "Digital Consulting", to: "/contact" },
+];
+
 const TRACKS = [
   {
     title: "Core Skills Track",
@@ -397,13 +404,16 @@ const Home: React.FC = () => {
                                 Services
                             </p>
                             <ul className="mt-3 border-t border-white/10 text-[14px] text-white/55">
-                                {["Tech Training", "Startup Incubation", "Custom Development", "Digital Consulting"].map(
-                                    (item) => (
-                                        <li key={item} className="border-b border-white/10 py-2.5">
-                                            {item}
-                                        </li>
-                                    ),
-                                )}
+                                {SERVICES.map((item) => (
+                                    <li key={item.label} className="border-b border-white/10">
+                                        <Link
+                                            to={item.to}
+                                            className="block py-2.5 transition-colors hover:text-white"
+                                        >
+                                            {item.label}
+                                        </Link>
+                                    </li>
+                                ))}
                             </ul>
                         </div>
                     </div>

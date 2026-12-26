@@ -1,0 +1,512 @@
+/**
+ * SEO source of truth for the site.
+ *
+ * One route list feeds the in-app head updates (src/components/RouteMeta.tsx)
+ * and the build-time static pages (scripts/prerender.mjs). A route is added
+ * here once; nothing else needs a hand-written meta tag.
+ *
+ * Keep this file free of React and DOM code — the prerender script bundles it
+ * for Node.
+ */
+import { COMPANY } from "./lib/company";
+import { PROJECTS, findProject, type Project } from "./data/projects";
+
+export const SITE = "https://www.orivonedge.com";
+/** Bump when page copy or the project list changes, so sitemap lastmod moves. */
+export const CONTENT_UPDATED = "2026-12-26";
+export const OG_IMAGE = `${SITE}/og.jpg`;
+
+const ORG_ID = `${SITE}/#organization`;
+const WEBSITE_ID = `${SITE}/#website`;
+
+const ORG_DESCRIPTION =
+  "Orivon Edge Ltd is a venture studio and technology company in Maiduguri, Nigeria. It builds software for organisations, government and startups, runs technology training, and incubates new ventures.";
+
+const HOME_TITLE =
+  "Orivon Edge — Software development, training and incubation in Nigeria";
+const HOME_DESCRIPTION =
+  "Orivon Edge Ltd builds software for organisations, government and startups in Nigeria. Technology training, incubation and digital consulting, from Maiduguri.";
+
+type ChangeFreq = "monthly" | "yearly";
+
+export type SeoRoute = {
+  path: string;
+  title: string;
+  description: string;
+  changefreq: ChangeFreq;
+  priority: string;
+  ogType: "website" | "article";
+  pageType: string;
+  heading: string;
+  jsonLd: Record<string, unknown>;
+};
+
+const page = (path: string) => (path === "/" ? `${SITE}/` : `${SITE}${path}`);
+
+const organizationNode = () => ({
+  "@type": ["Organization", "ProfessionalService"],
+  "@id": ORG_ID,
+  name: COMPANY.legalName,
+  alternateName: COMPANY.displayName,
+  url: `${SITE}/`,
+  logo: {
+    "@type": "ImageObject",
+    url: `${SITE}/logo-512.png`,
+    width: 512,
+    height: 512,
+  },
+  image: OG_IMAGE,
+  description: ORG_DESCRIPTION,
+  foundingDate: "2025-12-29",
+  identifier: "RC 9135897",
+  email: COMPANY.email,
+  telephone: COMPANY.phoneHref,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "No. 3 Crescent, Shehu Sanda Kyarimi, Old GRA",
+    addressLocality: "Maiduguri",
+    addressRegion: "Borno",
+    addressCountry: "NG",
+  },
+  areaServed: { "@type": "Country", name: "Nigeria" },
+  knowsAbout: [
+    "Software development",
+    "Technology training",
+    "Startup incubation",
+    "Digital consulting",
+  ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Orivon Edge services",
+    itemListElement: [
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Custom software development",
+          description:
+            "Web, mobile and internal software built for organisations, government and startups.",
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Technology training",
+          description:
+            "Hands-on training in AI, cloud computing, data science and cybersecurity.",
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Startup incubation",
+          description: "Incubation, mentorship and venture support for founders.",
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Digital consulting",
+          description:
+            "Planning and delivery support for digital projects and institutions.",
+        },
+      },
+    ],
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer support",
+    email: COMPANY.email,
+    telephone: COMPANY.phoneHref,
+    areaServed: "NG",
+    availableLanguage: "en",
+  },
+});
+
+const websiteNode = () => ({
+  "@type": "WebSite",
+  "@id": WEBSITE_ID,
+  url: `${SITE}/`,
+  name: COMPANY.displayName,
+  alternateName: COMPANY.legalName,
+  description: ORG_DESCRIPTION,
+  publisher: { "@id": ORG_ID },
+  inLanguage: "en-NG",
+});
+
+const breadcrumbNode = (path: string, label: string) => {
+  const trail: Array<{ name: string; item: string }> =
+    path === "/"
+      ? [{ name: "Home", item: `${SITE}/` }]
+      : path.startsWith("/projects/")
+        ? [
+            { name: "Home", item: `${SITE}/` },
+            { name: "Projects", item: `${SITE}/projects` },
+            { name: label, item: page(path) },
+          ]
+        : [
+            { name: "Home", item: `${SITE}/` },
+            { name: label, item: page(path) },
+          ];
+
+  return {
+    "@type": "BreadcrumbList",
+    "@id": `${page(path)}#breadcrumb`,
+    itemListElement: trail.map((entry, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: entry.name,
+      item: entry.item,
+    })),
+  };
+};
+
+const projectDescription = (project: Project) => {
+  const client = project.client ? ` Built for ${project.client}.` : "";
+  return `${project.tagline}${client} Case study by Orivon Edge, Maiduguri, Nigeria.`;
+};
+
+const projectRoute = (project: Project): SeoRoute => {
+  const path = `/projects/${project.slug}`;
+  const url = page(path);
+  const title = `${project.name} case study — ${project.sector} | Orivon Edge`;
+  const description = projectDescription(project);
+
+  const caseStudy = {
+    "@type": "CreativeWork",
+    "@id": `${url}#casestudy`,
+    name: project.name,
+    headline: project.tagline,
+    description: project.summary,
+    genre: project.sector,
+    creator: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    url: project.url ?? url,
+    ...(project.client
+      ? { sourceOrganization: { "@type": "Organization", name: project.client } }
+      : {}),
+  };
+
+  const webPage = {
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: title,
+    description,
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": ORG_ID },
+    mainEntity: { "@id": `${url}#casestudy` },
+    inLanguage: "en-NG",
+  };
+
+  return {
+    path,
+    title,
+    description,
+    changefreq: "monthly",
+    priority: "0.7",
+    ogType: "article",
+    pageType: "WebPage",
+    heading: `${project.name} — ${project.tagline}`,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        organizationNode(),
+        websiteNode(),
+        webPage,
+        caseStudy,
+        breadcrumbNode(path, project.name),
+      ],
+    },
+  };
+};
+
+const projectsListRoute: SeoRoute = (() => {
+  const path = "/projects";
+  const url = page(path);
+  const title = "Projects — software built for organisations in Nigeria | Orivon Edge";
+  const description =
+    "Case studies of platforms, products and internal tools built by Orivon Edge: Ndepụta, VisaPaper, KIUTH HR, The O' Apartments and more.";
+
+  const itemList = {
+    "@type": "ItemList",
+    "@id": `${url}#projects`,
+    name: "Orivon Edge projects",
+    numberOfItems: PROJECTS.length,
+    itemListElement: PROJECTS.map((project, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: project.name,
+      description: project.tagline,
+      url: `${SITE}/projects/${project.slug}`,
+    })),
+  };
+
+  const webPage = {
+    "@type": "CollectionPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: title,
+    description,
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": ORG_ID },
+    mainEntity: itemList,
+    inLanguage: "en-NG",
+  };
+
+  return {
+    path,
+    title,
+    description,
+    changefreq: "monthly",
+    priority: "0.9",
+    ogType: "website",
+    pageType: "CollectionPage",
+    heading: `${PROJECTS.length} projects, all in production`,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        organizationNode(),
+        websiteNode(),
+        webPage,
+        breadcrumbNode(path, "Projects"),
+      ],
+    },
+  };
+})();
+
+type StaticDef = {
+  path: string;
+  label: string;
+  title: string;
+  description: string;
+  heading: string;
+  changefreq: ChangeFreq;
+  priority: string;
+  pageType: string;
+  breadcrumb?: boolean;
+};
+
+const STATIC_DEFS: StaticDef[] = [
+  {
+    path: "/",
+    label: "Home",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    heading: "Orivon Edge — software development, training and incubation in Nigeria",
+    changefreq: "monthly",
+    priority: "1.0",
+    pageType: "WebPage",
+    breadcrumb: false,
+  },
+  {
+    path: "/core-skills-track",
+    label: "Core Skills Track",
+    title: "Core Skills Track — AI, cloud, data and cybersecurity training | Orivon Edge",
+    description:
+      "Hands-on technology training in AI, cloud computing, data science and cybersecurity, with real project work, from Orivon Edge in Maiduguri, Nigeria.",
+    heading: "Core Skills Track — technology training in Maiduguri",
+    changefreq: "monthly",
+    priority: "0.9",
+    pageType: "WebPage",
+  },
+  {
+    path: "/corporate-track",
+    label: "Corporate Track",
+    title: "Corporate Track — professional development and remote work | Orivon Edge",
+    description:
+      "Professional development for corporate roles and international remote work opportunities, run by Orivon Edge Ltd in Maiduguri, Nigeria.",
+    heading: "Corporate Track — professional development",
+    changefreq: "monthly",
+    priority: "0.9",
+    pageType: "WebPage",
+  },
+  {
+    path: "/join-hub",
+    label: "Join the Hub",
+    title: "Join the Hub — incubation, mentorship and partnerships | Orivon Edge",
+    description:
+      "Apply to the Orivon Edge innovation hub in Maiduguri for incubation, mentorship, partnerships and venture support.",
+    heading: "Join the Hub — incubation, mentorship and partnerships",
+    changefreq: "monthly",
+    priority: "0.8",
+    pageType: "WebPage",
+  },
+  {
+    path: "/company",
+    label: "Company",
+    title: "Company information — ORIVON EDGE LTD, RC 9135897",
+    description:
+      "Orivon Edge Ltd is a private company limited by shares registered in Nigeria (RC 9135897), with its registered office in Maiduguri, Borno State.",
+    heading: "ORIVON EDGE LTD — company information",
+    changefreq: "yearly",
+    priority: "0.6",
+    pageType: "AboutPage",
+  },
+  {
+    path: "/contact",
+    label: "Contact",
+    title: "Contact and support — Orivon Edge Ltd",
+    description:
+      "Support for the apps we publish, privacy and data requests, training, software and partnership enquiries, and our registered office in Maiduguri.",
+    heading: "Contact and support — Orivon Edge Ltd",
+    changefreq: "yearly",
+    priority: "0.7",
+    pageType: "ContactPage",
+  },
+  {
+    path: "/privacy",
+    label: "Privacy policy",
+    title: "Privacy policy — Orivon Edge Ltd",
+    description:
+      "What personal data Orivon Edge Ltd collects, why, who it is shared with, how long it is kept, and how to ask for a copy or deletion.",
+    heading: "Privacy policy — Orivon Edge Ltd",
+    changefreq: "yearly",
+    priority: "0.4",
+    pageType: "WebPage",
+  },
+];
+
+const staticRoute = (def: StaticDef): SeoRoute => {
+  const url = page(def.path);
+  const webPage = {
+    "@type": def.pageType,
+    "@id": `${url}#webpage`,
+    url,
+    name: def.title,
+    description: def.description,
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": ORG_ID },
+    inLanguage: "en-NG",
+  };
+
+  const graph: Record<string, unknown>[] = [organizationNode(), websiteNode(), webPage];
+  if (def.breadcrumb !== false) graph.push(breadcrumbNode(def.path, def.label));
+
+  return {
+    path: def.path,
+    title: def.title,
+    description: def.description,
+    changefreq: def.changefreq,
+    priority: def.priority,
+    ogType: "website",
+    pageType: def.pageType,
+    heading: def.heading,
+    jsonLd: { "@context": "https://schema.org", "@graph": graph },
+  };
+};
+
+const STATIC_ROUTES: SeoRoute[] = STATIC_DEFS.map(staticRoute);
+
+/** Every indexable route on the site, in sitemap order. */
+export const SEO_ROUTES: SeoRoute[] = [
+  STATIC_ROUTES[0],
+  STATIC_ROUTES[1],
+  STATIC_ROUTES[2],
+  projectsListRoute,
+  ...PROJECTS.map(projectRoute),
+  STATIC_ROUTES[3],
+  STATIC_ROUTES[4],
+  STATIC_ROUTES[5],
+  STATIC_ROUTES[6],
+];
+
+/** Look up one route by pathname (no trailing slash). Undefined for a 404. */
+export function getSeoRoute(pathname: string): SeoRoute | undefined {
+  const clean =
+    pathname !== "/" && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+  if (clean.startsWith("/projects/")) {
+    const project = findProject(clean.slice("/projects/".length));
+    return project ? projectRoute(project) : undefined;
+  }
+  return SEO_ROUTES.find((route) => route.path === clean);
+}
+
+const escapeHtml = (value: string) =>
+  value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
+const escapeAttr = escapeHtml;
+
+export type HeadTagInput = {
+  title: string;
+  description: string;
+  url: string;
+  ogType: "website" | "article";
+  robots?: string;
+  jsonLd?: Record<string, unknown>;
+};
+
+/** The complete head block for one route: title, meta, canonical, social, JSON-LD. */
+export function renderSeoHead(input: HeadTagInput): string {
+  const { title, description, url, ogType } = input;
+  const robots = input.robots ?? "index,follow,max-image-preview:large";
+  const lines = [
+    `<title>${escapeHtml(title)}</title>`,
+    `<meta name="description" content="${escapeAttr(description)}" />`,
+    `<meta name="robots" content="${robots}" />`,
+    `<link rel="canonical" href="${escapeAttr(url)}" />`,
+    `<meta property="og:site_name" content="Orivon Edge" />`,
+    `<meta property="og:locale" content="en_NG" />`,
+    `<meta property="og:type" content="${ogType}" />`,
+    `<meta property="og:title" content="${escapeAttr(title)}" />`,
+    `<meta property="og:description" content="${escapeAttr(description)}" />`,
+    `<meta property="og:url" content="${escapeAttr(url)}" />`,
+    `<meta property="og:image" content="${OG_IMAGE}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="Orivon Edge" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:title" content="${escapeAttr(title)}" />`,
+    `<meta name="twitter:description" content="${escapeAttr(description)}" />`,
+    `<meta name="twitter:image" content="${OG_IMAGE}" />`,
+  ];
+
+  if (input.jsonLd) {
+    const json = JSON.stringify(input.jsonLd).replace(/</g, "\\u003c");
+    lines.push(`<script type="application/ld+json" id="route-jsonld">${json}</script>`);
+  }
+
+  return lines.join("\n    ");
+}
+
+/** File the prerender script writes for a route. Root stays index.html; others are flat .html files. */
+export function outputFileFor(path: string): string {
+  return path === "/" ? "index.html" : `${path.replace(/^\//, "")}.html`;
+}
+
+/** Meta fields for a route, in the shape the head renderer and RouteMeta use. */
+export function metaForRoute(route: SeoRoute) {
+  return {
+    title: route.title,
+    description: route.description,
+    url: page(route.path),
+    ogType: route.ogType,
+    jsonLd: route.jsonLd,
+  };
+}
+
+/** A no-JavaScript fallback with the page's main text and crawlable links. */
+export function renderNoscript(route: SeoRoute): string {
+  const links = SEO_ROUTES.filter((r) => r.path !== route.path)
+    .map(
+      (r) =>
+        `<li><a href="${escapeAttr(r.path)}">${escapeHtml(r.heading.split(" — ")[0])}</a></li>`,
+    )
+    .join("");
+
+  const live = route.path.startsWith("/projects/")
+    ? PROJECTS.find((p) => `/projects/${p.slug}` === route.path && p.url)
+    : undefined;
+  const liveLink = live?.url
+    ? `<p><a href="${escapeAttr(live.url)}" rel="noopener">Visit ${escapeHtml(live.name)}</a></p>`
+    : "";
+
+  return `<noscript><main><h1>${escapeHtml(route.heading)}</h1><p>${escapeHtml(route.description)}</p>${liveLink}<nav aria-label="Site links"><ul>${links}</ul></nav></main></noscript>`;
+}

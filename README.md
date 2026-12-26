@@ -35,7 +35,7 @@ react-router. Forms post to Appwrite (`src/lib/appwrite.ts`).
 npm install
 npm run dev            # local dev server
 npx tsc -p tsconfig.app.json --noEmit   # typecheck
-npm run build          # → dist/
+npm run build          # → dist/ (prerenders one HTML page per route + sitemap.xml)
 npx vite preview --port 4173 --host 127.0.0.1
 ```
 
@@ -63,13 +63,21 @@ src/
 ├── lib/            company.ts (the legal details), appwrite.ts
 ├── pages/          one file per route
 └── index.css       globals, marquee keyframes, motion guards
-public/             images, partner logos, og image, sitemap, robots
+public/             images, partner logos, og image, robots.txt (sitemap is generated)
 api/                one Vercel function (api/ai.ts) — currently unused, see HANDOVER §6
 docs/
 ├── apple-enrolment/  the Apple privacy/support page thread and its audit trail
 └── ...
 HANDOVER.md         project state and open items — read this
 ```
+
+## SEO
+
+The route titles, descriptions, canonical URLs and JSON-LD live in `src/seo.ts`.
+`npm run build` runs `scripts/prerender.mjs` after Vite and writes one static
+HTML file per route (`dist/<route>.html`) plus `dist/sitemap.xml`. Vercel
+`cleanUrls` serves those files at the clean URLs. Read [`docs/SEO.md`](./docs/SEO.md)
+for the central-head plan and the project backlink list.
 
 ## Conventions
 
