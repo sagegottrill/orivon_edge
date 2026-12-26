@@ -121,7 +121,7 @@ copy from their own site are available.
 
 ## Not done
 
-- The HQ changes in this file are not deployed yet. Deploying HQ is a separate decision (see `HANDOVER.md`).
+- HQ SEO shipped: commit `e1de6bb`, deployed to Vercel production on 26 December 2026 (`orivon-edge-m20ywpjkj-sage-3c71`). Live checks on www.orivonedge.com: `/`, `/projects`, all 12 case studies and the other five static routes return 200 with their own title, canonical URL and JSON-LD; sitemap and robots are live.
 - First backlink pass done on five studio sites (table above). Client sites and Ndepụta are next, one repo at a time; do not push to client org repos.
 - No blog yet. Blog posts should live at `/blog/<slug>` so the build gives each
   post its own static head and sitemap entry; add them to `src/seo.ts` and the
