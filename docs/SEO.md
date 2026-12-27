@@ -78,7 +78,7 @@ links to the live site where one exists.
 | tiarella-ifrs9.vercel.app | no — Tiarella client |
 | dragons-lair-beta.vercel.app | `creator` in JSON-LD only — footer link is in the JS bundle, not server HTML |
 | connecther.sheleadsafrica.org | source footer linked Orivon Edge to GitHub; changed locally to `orivonedge.com` in `Prrojects/sla/sla_lms`, not deployed (client org repo) |
-| dima.africa | no link yet — footer link + `creator` added locally in `Prrojects/Dima/dima-platform`, not deployed (client site, cPanel deploy) |
+| dima.africa | yes — `creator` in HTML; footer link in JS bundle (deployed 27 December 2026) |
 | getcarcelerate.com | yes — footer link + `creator` in HTML |
 | fleetopsx.com | no — Forah Technology / Petroline; needs owner's word |
 | kiuth.edu.ng | no — KIUTH client; needs owner's word |
@@ -157,10 +157,12 @@ URL and copy from their own site are available.
   (`orivon-edge-g0exgbogu-sage-3c71`). The journal, `sameAs`, Latest work,
   More projects row and link-check script are committed locally and deployed on
   27 December 2026; nothing is pushed to GitHub yet.
-- Backlink pass one is done on five studio sites. `dima.africa` and SLA
-  ConnectHer have local source changes ready and are not deployed (client
-  sites; deploy needs the owner's go-ahead). Other client sites (KIUTH, SAV,
-  ACDF, FleetOpsX, NSE, Tiarella, Sprovesti/Ndepụta, VisaPaper) still need the
+- Backlink pass one is done on five studio sites. `dima.africa` went live on
+  27 December 2026 with the footer link and `creator` JSON-LD (commit `9d3e770`
+  in `Prrojects/Dima/dima-platform`, deployed to cPanel with
+  `npm run deploy:website`). SLA ConnectHer has a local source change ready and
+  is not deployed (client org repo). Other client sites (KIUTH, SAV, ACDF,
+  FleetOpsX, NSE, Tiarella, Sprovesti/Ndepụta, VisaPaper) still need the
   owner's word before a credit line goes in.
 - Google Search Console and Bing Webmaster Tools: not set up. Needs the
   owner's login and a DNS or HTML-tag verification.
