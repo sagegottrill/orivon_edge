@@ -61,11 +61,15 @@ project homepages contained `orivonedge.com`.
 | myconferencecompanion.com.ng | no — NSE Conference 2026 client |
 | visapaper.com | no — client-owned site (HANDOVER); needs owner's word |
 | nasholi.com | yes — 26 Dec 2026 |
-| thesavwomen.com.ng | no — domain did not answer (curl 000); check the live URL |
+| thesavwomenfoundation.org | no — The SAV Women Foundation client; `thesavwomen.com.ng` did not answer (curl 000), live URL updated |
 | tiarella-ifrs9.vercel.app | no — Tiarella client |
 | dragons-lair-beta.vercel.app | yes — 26 Dec 2026 |
-| dima.africa | no — DIMA Digital Technologies (Uganda); not in `projects.ts` |
-| getcarcelerate.com | yes — 26 Dec 2026 (CarCelerate landing; not in `projects.ts`) |
+| connecther.sheleadsafrica.org | no link — renders "DESIGN BY Orivon Edge" text, but 0 `orivonedge.com` links in HTML; SLA client |
+| dima.africa | no — DIMA Digital Technologies (Uganda) |
+| getcarcelerate.com | yes — 26 Dec 2026 (CarCelerate landing) |
+| fleetopsx.com | no — Forah Technology / Petroline; needs owner's word |
+| kiuth.edu.ng | no — KIUTH client; needs owner's word |
+| projectshieldafrica.acdfglobal.org | no — ACDF client |
 
 ### Backlinks added — 26 December 2026
 
@@ -114,15 +118,24 @@ a time, one commit each, and check the live site after deploy. Client-owned site
 (KIUTH, SAV Women, She Leads Africa, Summit Bank) need the owner's word before a
 credit line goes in.
 
-**Other Prrojects with no live URL in `projects.ts`:** CarCelerate, REDCAP, KIUTH
-Care Hub, Roundglobe Travels, SLA LMS, FleetOpsX / Karigo, DIMA. Some may be in
-the project folders. Add them to `src/data/projects.ts` only when a live URL and
-copy from their own site are available.
+**Projects list, 26 December 2026:** five live sites added to `src/data/projects.ts`
+with copy from their own live sites — DIMA (`dima.africa`), CarCelerate
+(`getcarcelerate.com`), FleetOpsX (`fleetopsx.com`), KIUTH Website (`kiuth.edu.ng`)
+and SOS Afrika (`projectshieldafrica.acdfglobal.org`). Two entries fixed:
+SAV Women (dead `thesavwomen.com.ng` → `thesavwomenfoundation.org`) and
+Connecta → SLA ConnectHer (`connecther.sheleadsafrica.org`). Total: 17 projects.
+`carcelerate.com` (lease-to-own, separate company, no local source) and
+`karigo.com.ng` (consumer site, no local source) are not added.
+
+**Still with no live URL:** REDCAP, Roundglobe Travels, Karigo Command Center,
+KIUTH mobile, Summit Mobile. Add them to `src/data/projects.ts` only when a live
+URL and copy from their own site are available.
 
 ## Not done
 
 - HQ SEO shipped: commit `e1de6bb`, deployed to Vercel production on 26 December 2026 (`orivon-edge-m20ywpjkj-sage-3c71`). Live checks on www.orivonedge.com: `/`, `/projects`, all 12 case studies and the other five static routes return 200 with their own title, canonical URL and JSON-LD; sitemap and robots are live.
 - First backlink pass done on five studio sites (table above). Client sites and Ndepụta are next, one repo at a time; do not push to client org repos.
+- Projects list update (5 new entries, 2 fixed URLs) built and checked locally on 26 December 2026; not deployed and not pushed yet.
 - No blog yet. Blog posts should live at `/blog/<slug>` so the build gives each
   post its own static head and sitemap entry; add them to `src/seo.ts` and the
   route list when the writing starts.

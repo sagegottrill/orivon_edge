@@ -5,7 +5,7 @@
  * headline copy) or from the owner's LinkedIn profile. Nothing is invented:
  * if a site does not say it, it is not written here.
  *
- * `url` is present only where the live site answered 200 on 29 Nov 2026.
+ * `url` is present only where the live site answered 200 on 26 Dec 2026.
  * Naming: the product is Ndepụta — U+1EE5 (ụ), not a plain "u".
  */
 
@@ -171,19 +171,19 @@ export const PROJECTS: Project[] = [
   {
     slug: "sav-women",
     name: "SAV Women",
-    client: "The Sav Women Foundation",
+    client: "The SAV Women Foundation",
     sector: "Non-profit",
     year: "2025 —",
-    tagline: "Programmes, mentorship and community for women in Borno State.",
+    tagline: "Every woman heard. Every girl equipped to lead.",
     summary:
-      "The foundation's public home: building confidence, leadership and community for the next generation of women through programmes, mentorship and transformative experiences.",
+      "The SAV Women Foundation works for a world where every woman and girl is heard, equipped and free to lead. Learning, voice and economic dignity, built with communities.",
     built: [
       "Programme and mentorship pages, written for the women who apply.",
       "Programme monitoring that tracks impact across 200+ beneficiaries.",
       "Data collection and reporting built for donor reporting, not just a website.",
     ],
     stack: ["Web", "KoboToolbox", "Power BI"],
-    url: "https://thesavwomen.com.ng",
+    url: "https://thesavwomenfoundation.org",
     urlLabel: "Visit the foundation",
   },
   {
@@ -238,19 +238,131 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "connecta",
-    name: "Connecta",
+    name: "SLA ConnectHer",
     client: "She Leads Africa",
     sector: "Education",
     year: "2026",
-    tagline: "The enterprise LMS and mentorship platform behind a public launch.",
+    tagline:
+      "Practical courses, cohort programs and career pathways for ambitious African women.",
     summary:
-      "Connecta is the learning and mentorship platform She Leads Africa launched on: core architecture, database design, integrations and the security that a public launch needs.",
+      "SLA ConnectHer is She Leads Africa's learning platform: practical courses, cohort programs and career pathways for African women. Learn online, earn certificates, get hired.",
     built: [
       "Core architecture: infrastructure decisions, database design and API integrations.",
       "Security across the LMS — vulnerability assessment, TLS, encryption, secure authentication.",
       "Platform stability through a high-traffic public launch and growth phase.",
     ],
     stack: ["Architecture", "PostgreSQL", "Security"],
+    url: "https://connecther.sheleadsafrica.org",
+    urlLabel: "Visit connecther.sheleadsafrica.org",
+    audience:
+      "An African woman choosing a course, a cohort program or a career pathway to move her career forward.",
+  },
+  {
+    slug: "dima",
+    name: "DIMA",
+    client: "DIMA Digital Technologies Limited",
+    sector: "Fintech",
+    year: "2026",
+    tagline: "One chat thread for Africa.",
+    summary:
+      "DIMA is a conversational app that turns everyday chats into auditable transactions for merchants, institutions, and individuals across Africa.",
+    built: [
+      "Chats, Circles, Calls and Glimpse in one app.",
+      "A payment on DIMA feels like sending a message.",
+      "Phased rollout: Connect (Oct 2026), Wallet with 2G USSD fallback (Apr 2027), Commerce (Oct 2027).",
+      "Android app on Google Play.",
+    ],
+    stack: ["Web", "Android", "Payments"],
+    url: "https://dima.africa",
+    urlLabel: "Visit dima.africa",
+    audience:
+      "A merchant, institution or individual in Africa who wants an everyday chat to become an auditable transaction.",
+    store: {
+      play: "https://play.google.com/store/apps/details?id=africa.dima.app",
+    },
+  },
+  {
+    slug: "carcelerate",
+    name: "CarCelerate",
+    client: "Sprovesti Limited",
+    sector: "Automotive",
+    year: "2026",
+    tagline: "Know the car before it costs you.",
+    summary:
+      "Check any VIN for factory spec, recalls, complaints, auction history and photos. Review a car by make, model and year. Ask the diagnosis assistant what is wrong. Free on the web.",
+    built: [
+      "VIN check: factory spec, recalls, complaints, auction history and photos.",
+      "Car review by make, model and year, with photos and the US safety record.",
+      "Landed cost in Nigeria: duty, levies, VAT and clearing.",
+      "Diagnosis assistant: ranked causes and quick checks.",
+    ],
+    stack: ["Web", "AI", "Vehicle data"],
+    url: "https://getcarcelerate.com",
+    urlLabel: "Visit getcarcelerate.com",
+    audience:
+      "A buyer or owner checking a car before it costs them — its history, its landed cost, or what is wrong with it.",
+  },
+  {
+    slug: "fleetopsx",
+    name: "FleetOpsX",
+    sector: "Logistics",
+    year: "2026",
+    tagline: "Next-gen fleet management for growing enterprises.",
+    summary:
+      "Enterprise transport management for fleet, dispatch, fuel, engineering, accounts and gate security. Fleet operations software that keeps trucks moving — from transport requests and dispatch to live tracking and secure records.",
+    built: [
+      "Transport requests and dispatch in one workspace.",
+      "Live tracking for trucks, and secure delivery records.",
+      "Modules for fleet, dispatch, fuel, engineering, accounts and gate security.",
+      "An access portal for workspace sign-in and platform admin.",
+    ],
+    stack: ["Web", "Logistics", "Operations"],
+    url: "https://fleetopsx.com",
+    urlLabel: "Visit fleetopsx.com",
+  },
+  {
+    slug: "kiuth-website",
+    name: "KIUTH Website",
+    client: "Kashim Ibrahim University Teaching Hospital",
+    sector: "Public health",
+    year: "2026",
+    tagline:
+      "Specialist care, emergency access, and clinical training for patients across Borno State and Northeast Nigeria.",
+    summary:
+      "The hospital's public website: specialist hospital services, emergency care, clinical training, and public health support for Borno State and Northeast Nigeria.",
+    built: [
+      "A department directory and a Find a Department search.",
+      "Appointment booking with a My Booking page.",
+      "Hospital updates and news, plus About and Contact pages.",
+      "A link to the Staff Portal (KIUTH HR).",
+    ],
+    stack: ["React", "TanStack Start", "Web"],
+    url: "https://kiuth.edu.ng",
+    urlLabel: "Visit kiuth.edu.ng",
+    audience:
+      "A patient or family member looking for a department, an appointment or hospital news in Borno State.",
+  },
+  {
+    slug: "sos-afrika",
+    name: "SOS Afrika",
+    client: "African Citizens Development Foundation",
+    sector: "Emergency response",
+    year: "2026",
+    tagline: "One button. The people nearest you, on their way.",
+    summary:
+      "One press tells the people who love you that you need them, and where you are, wherever in the world they happen to be. An ACDF project, built by the African Citizens Development Foundation.",
+    built: [
+      "Four ways to raise it: hold, power three times, shake, or say the word.",
+      "The people in your circle answer from one button, with no app to install.",
+      "Choose a reach of up to 5 km when you press.",
+      "Network code *347*88# for any handset, with no Android phone, data or install needed.",
+      "One Android file, 57 MB, no store account needed.",
+    ],
+    stack: ["Flutter", "Node.js", "PostgreSQL"],
+    url: "https://projectshieldafrica.acdfglobal.org",
+    urlLabel: "Visit the live platform",
+    audience:
+      "A person who cannot speak when they need help, and the people in their circle who answer.",
   },
 ];
 
