@@ -361,14 +361,18 @@ const Home: React.FC = () => {
 
                             <div className="mt-8 flex items-center gap-6">
                                 <a
-                                    href="#"
+                                    href="https://www.instagram.com/orivonedge"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
                                     aria-label="Instagram"
                                     className="text-white/40 transition-colors hover:text-white"
                                 >
                                     <Instagram className="h-4 w-4" />
                                 </a>
                                 <a
-                                    href="#"
+                                    href="https://www.linkedin.com/company/orivonedge"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
                                     aria-label="LinkedIn"
                                     className="text-white/40 transition-colors hover:text-white"
                                 >
