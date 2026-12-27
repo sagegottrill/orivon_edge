@@ -20,6 +20,7 @@ export const CONTENT_UPDATED = "2026-12-27";
 export const SOCIAL_PROFILES = [
   "https://github.com/orivon-edge",
   "https://www.instagram.com/orivonedge",
+  "https://www.linkedin.com/company/orivonedge",
 ];
 export const OG_IMAGE = `${SITE}/og.jpg`;
 

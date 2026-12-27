@@ -29,8 +29,8 @@ still open on the project sites.
    (`OfferCatalog`) and `areaServed: Nigeria`. `/projects` adds a `CollectionPage`
    with an `ItemList`. Each case study adds a `CreativeWork` with the project,
    client and live URL. The `Organization` node also carries `sameAs` with the
-   studio's GitHub org (`github.com/orivon-edge`) and Instagram
-   (`instagram.com/orivonedge`).
+   studio's GitHub org (`github.com/orivon-edge`), Instagram
+   (`instagram.com/orivonedge`) and LinkedIn (`linkedin.com/company/orivonedge`).
 4. **Sitemap and robots.** `dist/sitemap.xml` is generated from the same route
    list with `lastmod` from `CONTENT_UPDATED` in `src/seo.ts`. Bump that date when
    copy or projects change. `public/robots.txt` points to the sitemap. The old
@@ -174,8 +174,9 @@ URL and copy from their own site are available.
   owner's login and a DNS or HTML-tag verification.
 - Google Business Profile and company directories: not set up. Needs the
   owner's login.
-- LinkedIn URL is not in `sameAs` because the studio's LinkedIn page URL is
-  not recorded in this repo. GitHub org and Instagram are in `sameAs`.
+- LinkedIn page added to `sameAs` (27 December 2026):
+  `https://www.linkedin.com/company/orivonedge`. GitHub org and Instagram are
+  also in `sameAs`.
 - Screenshots exist for 16 of 17 case studies (captured 27 December 2026 from
   each live site, 1142 px viewport, in `public/projects/`). The NSE Conference
   image shows the public `/exhibition` page. The KIUTH HR image shows the
