@@ -1,6 +1,6 @@
 # SEO — Orivon Edge as the central head
 
-Last changed: 26 December 2026.
+Last changed: 27 December 2026.
 
 The owner's goal: **orivonedge.com is the head of the studio's work.** It speaks
 first to clients and government, second to learners. Every project page points
@@ -27,7 +27,9 @@ still open on the project sites.
    legal name, RC number, founding date, registered address, phone, email, services
    (`OfferCatalog`) and `areaServed: Nigeria`. `/projects` adds a `CollectionPage`
    with an `ItemList`. Each case study adds a `CreativeWork` with the project,
-   client and live URL.
+   client and live URL. The `Organization` node also carries `sameAs` with the
+   studio's GitHub org (`github.com/orivon-edge`) and Instagram
+   (`instagram.com/orivonedge`).
 4. **Sitemap and robots.** `dist/sitemap.xml` is generated from the same route
    list with `lastmod` from `CONTENT_UPDATED` in `src/seo.ts`. Bump that date when
    copy or projects change. `public/robots.txt` points to the sitemap. The old
@@ -37,9 +39,21 @@ still open on the project sites.
    say we build for organisations, government and startups. Case-study titles are
    `<Project> case study — <Sector> | Orivon Edge`; descriptions carry the tagline,
    the client and "Case study by Orivon Edge, Maiduguri, Nigeria".
-6. **Internal links.** The home footer services are now links: training,
-   incubation, development (to `/projects`) and consulting (to `/contact`). The
-   project index and case studies already link to each other and to live sites.
+6. **Internal links.** The home footer services are links: training,
+   incubation, development (to `/projects`), consulting (to `/contact`) and a
+   Writing link to `/blog`. The project index and case studies link to each
+   other and to live sites. The home page has a **Latest work** list linking the
+   five newest case studies (DIMA, CarCelerate, FleetOpsX, KIUTH Website, SOS
+   Afrika), and every case study has a **More projects** row of three related
+   entries (same sector first).
+7. **Journal at `/blog/<slug>`.** `src/data/posts.ts` holds the build notes.
+   Each post gets its own static head, `BlogPosting` JSON-LD, canonical URL and
+   sitemap entry, and links to the product's case study. Two notes are live:
+   a VIN check guide (CarCelerate) and a shop records note (Ndepụta).
+8. **Weekly link check.** `scripts/check-links.mjs` fetches every `url` and
+   store link in `src/data/projects.ts` and exits 1 on failure.
+   `.github/workflows/link-check.yml` runs it each Monday and opens an issue on
+   failure (needs the repo pushed to GitHub for the schedule to run).
 
 To add or change a project: edit `src/data/projects.ts`, bump `CONTENT_UPDATED`,
 run `npm run build`. Its route page and sitemap entry come from that one entry.
@@ -49,27 +63,32 @@ run `npm run build`. Its route page and sitemap entry come from that one entry.
 HQ already links out: `/projects` links to every case study, and each case study
 links to the live site where one exists.
 
-**Backlink audit, 26 December 2026 (homepage HTML, `curl`):** none of the live
-project homepages contained `orivonedge.com`.
+**Backlink audit, 27 December 2026 (homepage HTML, `curl`):**
 
 | Live URL | Backlink found |
 |---|---|
-| ndeputa.com | no — Sprovesti client platform; repo has 56 files of unfinished work |
-| swetbox.com.ng | yes — 26 Dec 2026 |
-| oapartment.com | yes — 26 Dec 2026 |
+| ndeputa.com | no backlink — Sprovesti client platform; repo has 56 files of unfinished work |
+| swetbox.com.ng | `creator` in JSON-LD only — footer link is in the JS bundle, not server HTML |
+| oapartment.com | yes — footer link + `creator` in HTML |
 | hr.kiuth.edu.ng | no — KIUTH client; needs owner's word |
 | myconferencecompanion.com.ng | no — NSE Conference 2026 client |
 | visapaper.com | no — client-owned site (HANDOVER); needs owner's word |
-| nasholi.com | yes — 26 Dec 2026 |
+| nasholi.com | `creator` in JSON-LD only — footer link is in the JS bundle, not server HTML |
 | thesavwomenfoundation.org | no — The SAV Women Foundation client; `thesavwomen.com.ng` did not answer (curl 000), live URL updated |
 | tiarella-ifrs9.vercel.app | no — Tiarella client |
-| dragons-lair-beta.vercel.app | yes — 26 Dec 2026 |
-| connecther.sheleadsafrica.org | no link — renders "DESIGN BY Orivon Edge" text, but 0 `orivonedge.com` links in HTML; SLA client |
-| dima.africa | no — DIMA Digital Technologies (Uganda) |
-| getcarcelerate.com | yes — 26 Dec 2026 (CarCelerate landing) |
+| dragons-lair-beta.vercel.app | `creator` in JSON-LD only — footer link is in the JS bundle, not server HTML |
+| connecther.sheleadsafrica.org | source footer linked Orivon Edge to GitHub; changed locally to `orivonedge.com` in `Prrojects/sla/sla_lms`, not deployed (client org repo) |
+| dima.africa | no link yet — footer link + `creator` added locally in `Prrojects/Dima/dima-platform`, not deployed (client site, cPanel deploy) |
+| getcarcelerate.com | yes — footer link + `creator` in HTML |
 | fleetopsx.com | no — Forah Technology / Petroline; needs owner's word |
 | kiuth.edu.ng | no — KIUTH client; needs owner's word |
 | projectshieldafrica.acdfglobal.org | no — ACDF client |
+
+**Measurement:** Vercel Web Analytics is wired in `src/main.tsx`
+(`@vercel/analytics`), and the live `/_vercel/insights/script.js` answers 200.
+Google Search Console and Bing Webmaster Tools are not set up; both need a
+login and a verification step from the owner. Google Business Profile and
+company directories are also not set up.
 
 ### Backlinks added — 26 December 2026
 
@@ -131,13 +150,25 @@ Connecta → SLA ConnectHer (`connecther.sheleadsafrica.org`). Total: 17 project
 KIUTH mobile, Summit Mobile. Add them to `src/data/projects.ts` only when a live
 URL and copy from their own site are available.
 
-## Not done
+## Not done / open
 
-- HQ SEO shipped: commit `e1de6bb`, deployed to Vercel production on 26 December 2026 (`orivon-edge-m20ywpjkj-sage-3c71`). Live checks on www.orivonedge.com: `/`, `/projects`, all 12 case studies and the other five static routes return 200 with their own title, canonical URL and JSON-LD; sitemap and robots are live.
-- First backlink pass done on five studio sites (table above). Client sites and Ndepụta are next, one repo at a time; do not push to client org repos.
-- Projects list update (5 new entries, 2 fixed URLs) deployed to Vercel production on 27 December 2026 (`orivon-edge-g0exgbogu-sage-3c71`, aliased to www.orivonedge.com). Live: the five new case studies, the two fixed entries, `/projects` ("17 projects, all in production") and `/sitemap.xml` (25 URLs) all answer 200 with their own title and canonical URL. Local commit `d4690b6`; not pushed to GitHub.
-- No blog yet. Blog posts should live at `/blog/<slug>` so the build gives each
-  post its own static head and sitemap entry; add them to `src/seo.ts` and the
-  route list when the writing starts.
-- LinkedIn URL and social profiles are not linked in the organisation JSON-LD
-  (`sameAs`) because the owner's profile URL is not recorded in this repo.
+- HQ SEO shipped: commit `e1de6bb`, deployed 26 December 2026. Projects list
+  update (5 new entries, 2 fixed URLs) deployed 27 December 2026
+  (`orivon-edge-g0exgbogu-sage-3c71`). The journal, `sameAs`, Latest work,
+  More projects row and link-check script are committed locally and deployed on
+  27 December 2026; nothing is pushed to GitHub yet.
+- Backlink pass one is done on five studio sites. `dima.africa` and SLA
+  ConnectHer have local source changes ready and are not deployed (client
+  sites; deploy needs the owner's go-ahead). Other client sites (KIUTH, SAV,
+  ACDF, FleetOpsX, NSE, Tiarella, Sprovesti/Ndepụta, VisaPaper) still need the
+  owner's word before a credit line goes in.
+- Google Search Console and Bing Webmaster Tools: not set up. Needs the
+  owner's login and a DNS or HTML-tag verification.
+- Google Business Profile and company directories: not set up. Needs the
+  owner's login.
+- LinkedIn URL is not in `sameAs` because the studio's LinkedIn page URL is
+  not recorded in this repo. GitHub org and Instagram are in `sameAs`.
+- Screenshots exist for 2 of 17 case studies (Ndepụta, VisaPaper). The rest
+  need a capture from each live site.
+- The weekly link-check workflow only runs once the repo is pushed to GitHub
+  with Actions enabled.

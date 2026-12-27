@@ -31,6 +31,12 @@ const CaseStudy = () => {
   const index = PROJECTS.findIndex((p) => p.slug === project.slug);
   const next = PROJECTS[(index + 1) % PROJECTS.length];
 
+  // Three related case studies: same sector first, then the rest in list order.
+  const related = [...PROJECTS]
+    .filter((p) => p.slug !== project.slug)
+    .sort((a, b) => Number(b.sector === project.sector) - Number(a.sector === project.sector))
+    .slice(0, 3);
+
   const storeLinks = STORE_LINKS.flatMap(({ key, label }) => {
     const href = project.store?.[key];
     return href ? [{ label, href }] : [];
@@ -197,6 +203,34 @@ const CaseStudy = () => {
               <ArrowUpRight className="h-4 w-4" />
             </span>
           </Link>
+        </div>
+      </section>
+
+      <section className="border-b border-gray-200 py-14">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-gray-400">
+            More projects
+          </p>
+          <ul className="mt-5 grid gap-x-10 border-t border-gray-200 sm:grid-cols-3">
+            {related.map((item) => (
+              <li key={item.slug} className="border-b border-gray-200">
+                <Link
+                  to={`/projects/${item.slug}`}
+                  className="group flex items-center justify-between gap-4 py-5"
+                >
+                  <span className="min-w-0">
+                    <span className="block text-[17px] font-medium tracking-[-0.01em] text-gray-900 transition-colors duration-200 group-hover:text-blue-600">
+                      {item.name}
+                    </span>
+                    <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.16em] text-gray-400">
+                      {item.sector}
+                    </span>
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-gray-400 transition-transform duration-200 group-hover:-rotate-45 group-hover:text-gray-900" />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

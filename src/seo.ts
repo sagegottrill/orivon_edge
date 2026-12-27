@@ -10,10 +10,17 @@
  */
 import { COMPANY } from "./lib/company";
 import { PROJECTS, findProject, type Project } from "./data/projects";
+import { POSTS, findPost, type Post } from "./data/posts";
 
 export const SITE = "https://www.orivonedge.com";
 /** Bump when page copy or the project list changes, so sitemap lastmod moves. */
-export const CONTENT_UPDATED = "2026-12-26";
+export const CONTENT_UPDATED = "2026-12-27";
+
+/** The studio's own public profiles. */
+export const SOCIAL_PROFILES = [
+  "https://github.com/orivon-edge",
+  "https://www.instagram.com/orivonedge",
+];
 export const OG_IMAGE = `${SITE}/og.jpg`;
 
 const ORG_ID = `${SITE}/#organization`;
@@ -59,6 +66,7 @@ const organizationNode = () => ({
   description: ORG_DESCRIPTION,
   foundingDate: "2025-12-29",
   identifier: "RC 9135897",
+  sameAs: SOCIAL_PROFILES,
   email: COMPANY.email,
   telephone: COMPANY.phoneHref,
   address: {
@@ -147,7 +155,13 @@ const breadcrumbNode = (path: string, label: string) => {
             { name: "Projects", item: `${SITE}/projects` },
             { name: label, item: page(path) },
           ]
-        : [
+        : path.startsWith("/blog/")
+          ? [
+              { name: "Home", item: `${SITE}/` },
+              { name: "Writing", item: `${SITE}/blog` },
+              { name: label, item: page(path) },
+            ]
+          : [
             { name: "Home", item: `${SITE}/` },
             { name: label, item: page(path) },
           ];
@@ -277,6 +291,114 @@ const projectsListRoute: SeoRoute = (() => {
     },
   };
 })();
+
+const blogListRoute: SeoRoute = (() => {
+  const path = "/blog";
+  const url = page(path);
+  const title = "Writing — build notes from Orivon Edge products | Orivon Edge";
+  const description =
+    "Short build notes from Orivon Edge products: what they check, how they work and why they are built that way.";
+
+  const itemList = {
+    "@type": "ItemList",
+    "@id": `${url}#posts`,
+    name: "Orivon Edge writing",
+    numberOfItems: POSTS.length,
+    itemListElement: POSTS.map((post, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: post.title,
+      description: post.description,
+      url: `${SITE}/blog/${post.slug}`,
+    })),
+  };
+
+  const webPage = {
+    "@type": "CollectionPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: title,
+    description,
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": ORG_ID },
+    mainEntity: itemList,
+    inLanguage: "en-NG",
+  };
+
+  return {
+    path,
+    title,
+    description,
+    changefreq: "monthly",
+    priority: "0.7",
+    ogType: "website",
+    pageType: "CollectionPage",
+    heading: "Build notes from real products",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        organizationNode(),
+        websiteNode(),
+        webPage,
+        breadcrumbNode(path, "Writing"),
+      ],
+    },
+  };
+})();
+
+const postRoute = (post: Post): SeoRoute => {
+  const path = `/blog/${post.slug}`;
+  const url = page(path);
+  const title = `${post.title} | Orivon Edge`;
+
+  const article = {
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    dateModified: post.date,
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    image: OG_IMAGE,
+    url,
+    mainEntityOfPage: url,
+    inLanguage: "en-NG",
+  };
+
+  const webPage = {
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: title,
+    description: post.description,
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": ORG_ID },
+    mainEntity: { "@id": `${url}#article` },
+    inLanguage: "en-NG",
+  };
+
+  return {
+    path,
+    title,
+    description: post.description,
+    changefreq: "monthly",
+    priority: "0.7",
+    ogType: "article",
+    pageType: "WebPage",
+    heading: post.title,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        organizationNode(),
+        websiteNode(),
+        webPage,
+        article,
+        breadcrumbNode(path, post.title),
+      ],
+    },
+  };
+};
 
 type StaticDef = {
   path: string;
@@ -408,6 +530,8 @@ export const SEO_ROUTES: SeoRoute[] = [
   STATIC_ROUTES[2],
   projectsListRoute,
   ...PROJECTS.map(projectRoute),
+  blogListRoute,
+  ...POSTS.map(postRoute),
   STATIC_ROUTES[3],
   STATIC_ROUTES[4],
   STATIC_ROUTES[5],
@@ -421,6 +545,10 @@ export function getSeoRoute(pathname: string): SeoRoute | undefined {
   if (clean.startsWith("/projects/")) {
     const project = findProject(clean.slice("/projects/".length));
     return project ? projectRoute(project) : undefined;
+  }
+  if (clean.startsWith("/blog/")) {
+    const post = findPost(clean.slice("/blog/".length));
+    return post ? postRoute(post) : undefined;
   }
   return SEO_ROUTES.find((route) => route.path === clean);
 }

@@ -6,6 +6,13 @@ import SiteNav from "../components/SiteNav";
 import Hero from "../components/Hero";
 import ProjectsCarousel from "../components/ProjectsCarousel";
 import { COMPANY } from "../lib/company";
+import { PROJECTS } from "../data/projects";
+
+/** The newest case studies, shown on the home page above the trusted-by row. */
+const LATEST_SLUGS = ["dima", "carcelerate", "fleetopsx", "kiuth-website", "sos-afrika"];
+const LATEST = LATEST_SLUGS.map((slug) => PROJECTS.find((p) => p.slug === slug)).filter(
+    (p): p is (typeof PROJECTS)[number] => Boolean(p),
+);
 
 
 const PARTNERS = [
@@ -112,6 +119,62 @@ const Home: React.FC = () => {
             </section>
 
             <ProjectsCarousel />
+
+            {/* Latest work */}
+            <section className="border-t border-gray-200 bg-white py-16 lg:py-20">
+                <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+                    <div className="flex flex-wrap items-end justify-between gap-6">
+                        <div>
+                            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-gray-400">
+                                // Latest work
+                            </span>
+                            <h2 className="mt-5 text-[clamp(1.8rem,3.6vw,2.8rem)] font-medium leading-[1.05] tracking-[-0.03em] text-gray-900">
+                                Newest
+                                <br />
+                                <span className="text-gray-400">case studies.</span>
+                            </h2>
+                        </div>
+                        <Link
+                            to="/projects"
+                            className="font-mono text-[10px] uppercase tracking-[0.18em] text-gray-400 transition-colors hover:text-gray-900"
+                        >
+                            All projects
+                        </Link>
+                    </div>
+
+                    <ul className="mt-10 border-t border-gray-200">
+                        {LATEST.map((project, i) => (
+                            <li key={project.slug} className="border-b border-gray-200">
+                                <Link
+                                    to={`/projects/${project.slug}`}
+                                    className="group grid grid-cols-[1.75rem_1fr_auto] items-start gap-4 py-6 sm:grid-cols-[2.5rem_1fr_9rem_2rem] sm:items-center sm:gap-5"
+                                >
+                                    <span className="mt-1.5 font-mono text-[10px] tabular-nums text-blue-600 sm:mt-0">
+                                        {String(i + 1).padStart(2, "0")}
+                                    </span>
+                                    <span className="min-w-0">
+                                        <span className="block text-[20px] font-medium leading-tight tracking-[-0.02em] text-gray-900 transition-colors duration-200 group-hover:text-blue-600 sm:text-[22px]">
+                                            {project.name}
+                                        </span>
+                                        <span className="mt-1.5 block max-w-[42rem] text-[15px] leading-relaxed text-gray-600">
+                                            {project.tagline}
+                                        </span>
+                                    </span>
+                                    <span className="hidden font-mono text-[10px] uppercase tracking-[0.16em] text-gray-400 sm:block">
+                                        {project.sector}
+                                    </span>
+                                    <span
+                                        aria-hidden="true"
+                                        className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gray-300 text-gray-900 transition-all duration-300 ease-out group-hover:border-gray-900 group-hover:-rotate-45 sm:mt-0"
+                                    >
+                                        <ArrowUpRight className="h-3.5 w-3.5" />
+                                    </span>
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </section>
 
             {/* Trusted By Section */}
             <section className="border-y border-gray-200 bg-white py-16 lg:py-20">
@@ -376,6 +439,7 @@ const Home: React.FC = () => {
                                     ["About", "#about"],
                                     ["Programmes", "#programmes"],
                                     ["Projects", "/projects"],
+                                    ["Writing", "/blog"],
                                     ["Contact", "#contact"],
                                 ].map(([label, href]) => (
                                     <li key={label} className="border-b border-white/10">

@@ -10,6 +10,8 @@ import JoinHub from "./pages/JoinHub";
 import Company from "./pages/Company";
 import Projects from "./pages/Projects";
 import CaseStudy from "./pages/CaseStudy";
+import Blog from "./pages/Blog";
+import BlogPost from "./pages/BlogPost";
 import Privacy from "./pages/Privacy";
 import AccountDeletion from "./pages/AccountDeletion";
 import Contact from "./pages/Contact";
@@ -32,6 +34,8 @@ const App = () => {
             <Route path="/corporate-track" element={<CorporateTrack />} />
             <Route path="/projects" element={<Projects />} />
             <Route path="/projects/:slug" element={<CaseStudy />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="/join-hub" element={<JoinHub />} />
             <Route path="/company" element={<Company />} />
             <Route path="/privacy" element={<Privacy />} />
