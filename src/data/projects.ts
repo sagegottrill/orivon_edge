@@ -73,6 +73,7 @@ export const PROJECTS: Project[] = [
     stack: ["Web", "Bookings"],
     url: "https://swetbox.com.ng",
     urlLabel: "Visit swetbox.com.ng",
+    screenshot: "/projects/swetbox.png",
   },
   {
     slug: "oapartments",
@@ -90,6 +91,7 @@ export const PROJECTS: Project[] = [
     stack: ["Web", "Bookings", "SEO"],
     url: "https://oapartment.com",
     urlLabel: "Visit oapartment.com",
+    screenshot: "/projects/oapartments.png",
   },
   {
     slug: "kiuth-hr",
@@ -108,6 +110,7 @@ export const PROJECTS: Project[] = [
     stack: ["React", "Node.js", "PostgreSQL"],
     url: "https://hr.kiuth.edu.ng",
     urlLabel: "Open the portal",
+    screenshot: "/projects/kiuth-hr.png",
   },
   {
     slug: "nse-conference",
@@ -126,6 +129,7 @@ export const PROJECTS: Project[] = [
     stack: ["TanStack Start", "Supabase", "Maps"],
     url: "https://myconferencecompanion.com.ng",
     urlLabel: "Open the app",
+    screenshot: "/projects/nse-conference.png",
     audience:
       "A delegate at NSE Conference 2026, on conference wifi, deciding which session to walk to next.",
     store: {
@@ -167,6 +171,7 @@ export const PROJECTS: Project[] = [
     stack: ["Web", "Content"],
     url: "https://nasholi.com",
     urlLabel: "Visit nasholi.com",
+    screenshot: "/projects/nasholi.png",
   },
   {
     slug: "sav-women",
@@ -185,6 +190,7 @@ export const PROJECTS: Project[] = [
     stack: ["Web", "KoboToolbox", "Power BI"],
     url: "https://thesavwomenfoundation.org",
     urlLabel: "Visit the foundation",
+    screenshot: "/projects/sav-women.png",
   },
   {
     slug: "impairment-studio",
@@ -202,6 +208,7 @@ export const PROJECTS: Project[] = [
     stack: ["Web app", "Finance"],
     url: "https://tiarella-ifrs9.vercel.app",
     urlLabel: "Open the studio",
+    screenshot: "/projects/impairment-studio.png",
   },
   {
     slug: "dragons-lair",
@@ -219,6 +226,7 @@ export const PROJECTS: Project[] = [
     stack: ["React", "Node.js", "Automation"],
     url: "https://dragons-lair-beta.vercel.app",
     urlLabel: "Open the vault",
+    screenshot: "/projects/dragons-lair.png",
   },
   {
     slug: "summit-mobile",
@@ -254,6 +262,7 @@ export const PROJECTS: Project[] = [
     stack: ["Architecture", "PostgreSQL", "Security"],
     url: "https://connecther.sheleadsafrica.org",
     urlLabel: "Visit connecther.sheleadsafrica.org",
+    screenshot: "/projects/connecta.png",
     audience:
       "An African woman choosing a course, a cohort program or a career pathway to move her career forward.",
   },
@@ -275,6 +284,7 @@ export const PROJECTS: Project[] = [
     stack: ["Web", "Android", "Payments"],
     url: "https://dima.africa",
     urlLabel: "Visit dima.africa",
+    screenshot: "/projects/dima.png",
     audience:
       "A merchant, institution or individual in Africa who wants an everyday chat to become an auditable transaction.",
     store: {
@@ -299,6 +309,7 @@ export const PROJECTS: Project[] = [
     stack: ["Web", "AI", "Vehicle data"],
     url: "https://getcarcelerate.com",
     urlLabel: "Visit getcarcelerate.com",
+    screenshot: "/projects/carcelerate.png",
     audience:
       "A buyer or owner checking a car before it costs them — its history, its landed cost, or what is wrong with it.",
   },
@@ -319,6 +330,7 @@ export const PROJECTS: Project[] = [
     stack: ["Web", "Logistics", "Operations"],
     url: "https://fleetopsx.com",
     urlLabel: "Visit fleetopsx.com",
+    screenshot: "/projects/fleetopsx.png",
   },
   {
     slug: "kiuth-website",
@@ -339,6 +351,7 @@ export const PROJECTS: Project[] = [
     stack: ["React", "TanStack Start", "Web"],
     url: "https://kiuth.edu.ng",
     urlLabel: "Visit kiuth.edu.ng",
+    screenshot: "/projects/kiuth-website.png",
     audience:
       "A patient or family member looking for a department, an appointment or hospital news in Borno State.",
   },
@@ -361,6 +374,7 @@ export const PROJECTS: Project[] = [
     stack: ["Flutter", "Node.js", "PostgreSQL"],
     url: "https://projectshieldafrica.acdfglobal.org",
     urlLabel: "Visit the live platform",
+    screenshot: "/projects/sos-afrika.png",
     audience:
       "A person who cannot speak when they need help, and the people in their circle who answer.",
   },

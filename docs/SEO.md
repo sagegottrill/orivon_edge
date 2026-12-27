@@ -171,7 +171,10 @@ URL and copy from their own site are available.
   owner's login.
 - LinkedIn URL is not in `sameAs` because the studio's LinkedIn page URL is
   not recorded in this repo. GitHub org and Instagram are in `sameAs`.
-- Screenshots exist for 2 of 17 case studies (Ndepụta, VisaPaper). The rest
-  need a capture from each live site.
+- Screenshots exist for 16 of 17 case studies (captured 27 December 2026 from
+  each live site, 1142 px viewport, in `public/projects/`). The NSE Conference
+  image shows the public `/exhibition` page. The KIUTH HR image shows the
+  sign-in portal, its only public screen. Summit Mobile has no live site, so it
+  has no image.
 - The weekly link-check workflow only runs once the repo is pushed to GitHub
   with Actions enabled.
