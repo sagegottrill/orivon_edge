@@ -37,8 +37,9 @@ short entry point so a new session starts correctly instead of guessing.
 - **Never commit secrets.** Vercel tokens, `.env`, Appwrite/Supabase keys and
   keystores stay out of git. HQ's `.gitignore` covers `.env*` and
   `.vercel-token`; keep it that way.
-- **Deploying is a separate, explicit decision.** Build and verify locally;
-  do not push to production because a change looks finished.
+- **Always deploy finished work.** The owner's standing rule (27 December
+  2026): build, verify locally, then push and deploy to production. Do not
+  wait for a separate deploy request.
 - **Never claim a page "looks right" without looking at it.** Screenshot it, or
   say plainly that it was not viewed.
 
