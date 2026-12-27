@@ -11,8 +11,9 @@ still open on the project sites.
 ## What the HQ site now does
 
 1. **One route list.** `src/seo.ts` holds the title, description, canonical
-   URL and JSON-LD for every indexable route: the seven static pages, the
-   `/projects` index and one route per entry in `src/data/projects.ts`.
+   URL and JSON-LD for every indexable route: the eight static pages, the
+   `/projects` index, the journal and one route per entry in
+   `src/data/projects.ts`.
 2. **A static HTML file per route.** Vite builds a single-page app, so without
    help every URL served the home page's tags to a crawler. `scripts/prerender.mjs`
    runs after `vite build` (part of `npm run build`) and writes

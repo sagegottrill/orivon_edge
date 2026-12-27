@@ -490,6 +490,17 @@ const STATIC_DEFS: StaticDef[] = [
     priority: "0.4",
     pageType: "WebPage",
   },
+  {
+    path: "/account-deletion",
+    label: "Delete account and data",
+    title: "Delete your account and data — Orivon Edge Ltd",
+    description:
+      "How to ask VisaPaper to delete your account or your data, what is deleted, what is kept and for how long, and who to contact.",
+    heading: "Delete your account and data",
+    changefreq: "yearly",
+    priority: "0.3",
+    pageType: "WebPage",
+  },
 ];
 
 const staticRoute = (def: StaticDef): SeoRoute => {
@@ -536,6 +547,7 @@ export const SEO_ROUTES: SeoRoute[] = [
   STATIC_ROUTES[4],
   STATIC_ROUTES[5],
   STATIC_ROUTES[6],
+  STATIC_ROUTES[7],
 ];
 
 /** Look up one route by pathname (no trailing slash). Undefined for a 404. */
@@ -549,6 +561,11 @@ export function getSeoRoute(pathname: string): SeoRoute | undefined {
   if (clean.startsWith("/blog/")) {
     const post = findPost(clean.slice("/blog/".length));
     return post ? postRoute(post) : undefined;
+  }
+  // Store listings and the app use these aliases; they show the same page and
+  // share its canonical URL.
+  if (clean === "/delete-account" || clean === "/delete-data") {
+    return SEO_ROUTES.find((route) => route.path === "/account-deletion");
   }
   return SEO_ROUTES.find((route) => route.path === clean);
 }
