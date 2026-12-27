@@ -49,8 +49,9 @@ still open on the project sites.
    entries (same sector first).
 7. **Journal at `/blog/<slug>`.** `src/data/posts.ts` holds the build notes.
    Each post gets its own static head, `BlogPosting` JSON-LD, canonical URL and
-   sitemap entry, and links to the product's case study. Two notes are live:
-   a VIN check guide (CarCelerate) and a shop records note (Ndepụta).
+   sitemap entry, and links to the product's case study. Three notes are live:
+   a VIN check guide (CarCelerate), a shop records note (Ndepụta) and a hiring
+   drive note (KIUTH HR).
 8. **Weekly link check.** `scripts/check-links.mjs` fetches every `url` and
    store link in `src/data/projects.ts` and exits 1 on failure.
    `.github/workflows/link-check.yml` runs it each Monday and opens an issue on
@@ -68,22 +69,22 @@ links to the live site where one exists.
 
 | Live URL | Backlink found |
 |---|---|
-| ndeputa.com | no backlink — Sprovesti client platform; repo has 56 files of unfinished work |
-| swetbox.com.ng | `creator` in JSON-LD only — footer link is in the JS bundle, not server HTML |
-| oapartment.com | yes — footer link + `creator` in HTML |
-| hr.kiuth.edu.ng | no — KIUTH client; needs owner's word |
-| myconferencecompanion.com.ng | no — NSE Conference 2026 client |
-| visapaper.com | no — client-owned site (HANDOVER); needs owner's word |
-| nasholi.com | `creator` in JSON-LD only — footer link is in the JS bundle, not server HTML |
-| thesavwomenfoundation.org | no — The SAV Women Foundation client; `thesavwomen.com.ng` did not answer (curl 000), live URL updated |
-| tiarella-ifrs9.vercel.app | no — Tiarella client |
-| dragons-lair-beta.vercel.app | `creator` in JSON-LD only — footer link is in the JS bundle, not server HTML |
+| ndeputa.com | no backlink — Sprovesti client platform; repo has uncommitted work, so no deploy from the working tree |
+| swetbox.com.ng | yes — plain HTML footer credit in served HTML + `creator` in JSON-LD + "More from Orivon Edge" row (27 Dec 2026) |
+| oapartment.com | yes — footer link + `creator` in HTML + "More from Orivon Edge" row |
+| hr.kiuth.edu.ng | yes — "Built by Orivon Edge" on the sign-in screen + credit in `index.html` (27 Dec 2026) |
+| myconferencecompanion.com.ng | yes — "Built by Orivon Edge" at the foot of `/exhibition` and `/auth` (27 Dec 2026) |
+| visapaper.com | no — client-owned site (HANDOVER); needs a client-side deploy |
+| nasholi.com | yes — plain HTML footer credit in served HTML + `creator` in JSON-LD + "More from Orivon Edge" row (27 Dec 2026) |
+| thesavwomenfoundation.org | no — no local source for the live site |
+| tiarella-ifrs9.vercel.app | yes — "Built by Orivon Edge" on the sign-in screen + credit in `index.html` (27 Dec 2026) |
+| dragons-lair-beta.vercel.app | yes — plain HTML footer credit in served HTML + `creator` in JSON-LD + "More from Orivon Edge" row (27 Dec 2026) |
 | connecther.sheleadsafrica.org | yes — footer "Design by Orivon Edge" link to `orivonedge.com` (pushed and deployed 27 December 2026) |
 | dima.africa | yes — `creator` in HTML; footer link in JS bundle (deployed 27 December 2026) |
-| getcarcelerate.com | yes — footer link + `creator` in HTML |
-| fleetopsx.com | no — Forah Technology / Petroline; needs owner's word |
-| kiuth.edu.ng | no — KIUTH client; needs owner's word |
-| projectshieldafrica.acdfglobal.org | no — ACDF client |
+| getcarcelerate.com | yes — footer link + `creator` in HTML + "More from Orivon Edge" row |
+| fleetopsx.com | no — no local source for the live site (Forah Technology / Petroline) |
+| kiuth.edu.ng | yes — footer credit, deployed over FTP (27 Dec 2026) |
+| projectshieldafrica.acdfglobal.org | no — hosting is outside the studio's Vercel projects |
 
 **Measurement:** Vercel Web Analytics is wired in `src/main.tsx`
 (`@vercel/analytics`), and the live `/_vercel/insights/script.js` answers 200.
@@ -112,6 +113,40 @@ Dima (DIMA Digital Technologies, Uganda). CarCelerate's separate
 `carcelerate.com` Astro site has no local source; only the
 `getcarcelerate.com` landing was changed. Swetbox's source is not a git repo,
 so its change is on disk and in the Vercel deployment only.
+
+### Backlink pass two — 27 December 2026
+
+With the owner's word, credits went onto the remaining sites that have local
+source and a studio deploy path. Every change ships with each project's own
+commit; nothing is swept into one commit.
+
+- **Plain HTML credit on the three JavaScript-only sites.** swetbox.com.ng,
+nasholi.com and dragons-lair-beta.vercel.app rendered their footer link only
+after JavaScript ran. Each `index.html` now carries a static `<footer
+id="boot-credit">` with the link, hidden by CSS (`#root:not(:empty) ~
+#boot-credit`) once React has drawn the page. Crawlers that do not run
+JavaScript now see the link in the served HTML; the visible footer link stays
+where it was. Swetbox's TanStack Start pages render a loading screen on the
+server, so the credit sits in that shell.
+- **KIUTH Website (kiuth.edu.ng).** Footer credit added to `Footer.tsx`; built
+and deployed over FTP with `npm run deploy` (58 files). Live HTML shows the
+anchor.
+- **KIUTH HR & Payroll (hr.kiuth.edu.ng).** "Built by Orivon Edge" under the
+sign-in card, plus the static credit in `index.html`. Live anchor confirmed,
+and the line is visible in the sign-in screenshot.
+- **My Conference Companion (myconferencecompanion.com.ng).** "Built by Orivon
+Edge" at the foot of the public `/exhibition` and `/auth` pages. Deployed from
+`git archive HEAD` so the uncommitted map work in that repo was not shipped.
+- **Impairment Studio (tiarella-ifrs9.vercel.app).** "Built by Orivon Edge"
+on the sign-in panel plus the static credit in `index.html`. Signed-in users
+do not see the sign-in panel; the served HTML carries the link.
+- **"More from Orivon Edge" row** added to the footers of swetbox.com.ng,
+nasholi.com, dragons-lair-beta.vercel.app, getcarcelerate.com and
+oapartment.com. It links three sibling products and `/projects`.
+- **Still open:** ndeputa.com (uncommitted work in `AfriStore`), visapaper.com
+(client-owned deploy), thesavwomenfoundation.org, fleetopsx.com and
+projectshieldafrica.acdfglobal.org (no studio deploy path), and dima.africa
+(deploys to cPanel; the footer link is in the JS bundle only).
 
 ### Backlink kit for each project site
 
@@ -165,11 +200,16 @@ URL and copy from their own site are available.
   commit `f804502` in `Prrojects/sla/sla_lms` pushed to
   `She-Leads-Africa/sla_lms`; the Vercel project on the She-Leads-Africa team
   auto-deployed it. Live check: footer shows "Design by Orivon Edge" linking to
-  `https://www.orivonedge.com/` with `rel="noopener noreferrer"`. The push used
-  `--no-verify` because the husky pre-push `npm audit` gate fails on existing
-  dependency advisories, not on this change. Other client sites (KIUTH, SAV, ACDF,
-  FleetOpsX, NSE, Tiarella, Sprovesti/Ndepụta, VisaPaper) still need the
-  owner's word before a credit line goes in.
+  `https://www.orivonedge.com/` with `rel="noopener noreferrer"`. Backlink pass
+  two (27 December 2026) added credits to KIUTH Website, KIUTH HR, My Conference
+  Companion and Impairment Studio, plus the static HTML credit and "More from
+  Orivon Edge" row on swetbox, nasholi and dragons-lair, and the row on
+getcarcelerate and oapartment. See the table above.
+- `sla_lms` dependency advisories: fixed on 27 December 2026. `npm audit fix`
+  cleared seven; `react-router-dom` moved from 6.30 to 7.18.8 (the removed v6
+  `future` prop on `BrowserRouter` deleted). `npm audit --omit=dev` now reports
+  0 vulnerabilities and the husky pre-push gate passes without `--no-verify`.
+  Commit `3f5a931` pushed to `She-Leads-Africa/sla_lms`.
 - Google Search Console and Bing Webmaster Tools: not set up. Needs the
   owner's login and a DNS or HTML-tag verification.
 - Google Business Profile and company directories: not set up. Needs the
@@ -182,5 +222,6 @@ URL and copy from their own site are available.
   image shows the public `/exhibition` page. The KIUTH HR image shows the
   sign-in portal, its only public screen. Summit Mobile has no live site, so it
   has no image.
-- The weekly link-check workflow only runs once the repo is pushed to GitHub
-  with Actions enabled.
+- The weekly link-check workflow is active on GitHub (`sagegottrill/orivon_edge`);
+  it has no runs yet because the first scheduled run is Monday 28 December 2026,
+  06:00 UTC.

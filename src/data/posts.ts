@@ -131,6 +131,46 @@ export const POSTS: Post[] = [
       },
     ],
   },
+  {
+    slug: "what-a-hospital-hiring-drive-needs-from-an-application-system",
+    title: "What a hospital hiring drive needs from an application system",
+    description:
+      "KIUTH runs recruitment, HR and payroll for a teaching hospital. Here is what the system carries when a public intake opens.",
+    date: "2026-12-27",
+    sector: "Public health",
+    projectSlug: "kiuth-hr",
+    sections: [
+      {
+        paragraphs: [
+          "A public hospital hiring drive can draw a large crowd of applicants in a short time. The application system has to take that load and still give the HR team clean records. Orivon Edge built KIUTH HR & Payroll for Kashim Ibrahim University Teaching Hospital for that work.",
+        ],
+      },
+      {
+        heading: "One intake, two sides",
+        paragraphs: [
+          "Applicants use a public flow to apply. The HR team works in the same system behind it: applications, shortlisting and staff records stay in one place, so a name does not have to be copied into another tool.",
+        ],
+      },
+      {
+        heading: "Built for the peak",
+        paragraphs: [
+          "The intake is load-managed for 5,000 or more concurrent applicants with zero packet loss. The peak is the day the portal opens, so that is the day the system is built around.",
+        ],
+      },
+      {
+        heading: "Who can see what",
+        paragraphs: [
+          "Staff and applicants hold separate access. Identity and access control decide which part of the system a person reaches after sign-in.",
+        ],
+      },
+      {
+        heading: "The staff portal",
+        paragraphs: [
+          "The HR team signs in at hr.kiuth.edu.ng. The public hospital site links to that portal from its footer.",
+        ],
+      },
+    ],
+  },
 ];
 
 export const findPost = (slug?: string) => POSTS.find((p) => p.slug === slug);
