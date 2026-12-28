@@ -105,9 +105,17 @@ orivonedge.com and `public/logo-512.png`:
 - Clutch: free profile submitted through vendor onboarding; the dashboard shows
   it under review and not yet published. Clutch normally takes about 3 days to
   review a manually submitted profile.
+- GoodFirms: free company listing submitted on 28 December 2026; the dashboard
+  shows PENDING admin review. Public URL: `https://www.goodfirms.co/company/orivon-edge`.
+  Profile has logo, Maiduguri location, Software Development main service,
+  client focus (35/40/25), 13 industry sectors totalling 100%, nine client names
+  already public on orivonedge.com, and one AI tool (`Gemini`, deck analysis —
+  from `docs/apple-enrolment/CLAIMS-TO-CONFIRM.md`, owner to confirm). Profile
+  completion is 66%; Portfolios (0/3), Reviews (0/2), Verification and Analytics
+  unlock after admin approval. Employee count is set to `2 - 9`; hourly rate is
+  `NA` (no rate published); postal code is `600231` (owner to verify).
 
-GoodFirms account was signed in with Google, but no company listing was
-submitted. DesignRush, Sortlist, Trustpilot, Finelib, Connect Nigeria and NgEX
+DesignRush, Sortlist, Trustpilot, Finelib, Connect Nigeria and NgEX
 were not started. BusinessList.com.ng is paid-only, and Yelp is not useful for
 Nigeria.
 
@@ -251,8 +259,12 @@ getcarcelerate and oapartment. See the table above.
   (Software company, Old GRA address, phone, website, description). Public
   visibility waits on video verification, which needs the owner.
 - Company directories: Crunchbase and F6S profiles are live. Clutch free
-  profile is submitted and under review. GoodFirms account exists; listing and
-  other free directories are still open.
+  profile is submitted and under review. GoodFirms free listing was submitted on
+  28 December 2026 and is pending admin review; Portfolios and Reviews are locked
+  until approval. DesignRush, Sortlist, Trustpilot, Finelib, Connect Nigeria and
+  NgEX are still open. Owner confirmations needed for GoodFirms: employee count
+  (`2 - 9`), hourly-rate visibility (`NA`), the `Gemini` AI-tool claim, postal code
+  `600231`, and the estimated client/industry percentage splits.
 - LinkedIn page added to `sameAs` (27 December 2026):
   `https://www.linkedin.com/company/orivonedge`. GitHub org and Instagram are
   also in `sameAs`.
