@@ -1,6 +1,6 @@
 # SEO — Orivon Edge as the central head
 
-Last changed: 27 December 2026.
+Last changed: 28 December 2026.
 
 The owner's goal: **orivonedge.com is the head of the studio's work.** It speaks
 first to clients and government, second to learners. Every project page points
@@ -74,9 +74,9 @@ links to the live site where one exists.
 | oapartment.com | yes — footer link + `creator` in HTML + "More from Orivon Edge" row |
 | hr.kiuth.edu.ng | yes — "Built by Orivon Edge" on the sign-in screen + credit in `index.html` (27 Dec 2026) |
 | myconferencecompanion.com.ng | yes — "Built by Orivon Edge" at the foot of `/exhibition` and `/auth` (27 Dec 2026) |
-| visapaper.com | no — client-owned site (HANDOVER); needs a client-side deploy |
+| visapaper.com | yes — "Built by Orivon Edge" in the web footer (deployed 28 Dec 2026) |
 | nasholi.com | yes — plain HTML footer credit in served HTML + `creator` in JSON-LD + "More from Orivon Edge" row (27 Dec 2026) |
-| thesavwomenfoundation.org | no — no local source for the live site |
+| thesavwomenfoundation.org | yes — "Built by Orivon Edge" in the site footer (deployed 28 Dec 2026) |
 | tiarella-ifrs9.vercel.app | yes — "Built by Orivon Edge" on the sign-in screen + credit in `index.html` (27 Dec 2026) |
 | dragons-lair-beta.vercel.app | yes — plain HTML footer credit in served HTML + `creator` in JSON-LD + "More from Orivon Edge" row (27 Dec 2026) |
 | connecther.sheleadsafrica.org | yes — footer "Design by Orivon Edge" link to `orivonedge.com` (pushed and deployed 27 December 2026) |
@@ -84,13 +84,20 @@ links to the live site where one exists.
 | getcarcelerate.com | yes — footer link + `creator` in HTML + "More from Orivon Edge" row |
 | fleetopsx.com | no — no local source for the live site (Forah Technology / Petroline) |
 | kiuth.edu.ng | yes — footer credit, deployed over FTP (27 Dec 2026) |
-| projectshieldafrica.acdfglobal.org | no — hosting is outside the studio's Vercel projects |
+| projectshieldafrica.acdfglobal.org | yes — "Built by Orivon Edge" in the landing footer and legal pages (deployed 28 Dec 2026) |
 
 **Measurement:** Vercel Web Analytics is wired in `src/main.tsx`
 (`@vercel/analytics`), and the live `/_vercel/insights/script.js` answers 200.
-Google Search Console and Bing Webmaster Tools are not set up; both need a
-login and a verification step from the owner. Google Business Profile and
-company directories are also not set up.
+Google Search Console is set up for the Domain property `orivonedge.com`
+(auto-verified on 28 December 2026), and `https://www.orivonedge.com/sitemap.xml`
+was submitted (30 discovered pages). Bing Webmaster Tools has the site
+`www.orivonedge.com` and the same sitemap submitted (1 known sitemap, 0 errors);
+its verification screen still shows a generic error despite the CNAME record
+`ec61b2eacf6426a74bdb8d35938bdcd2.orivonedge.com` to `verify.bing.com`.
+Google Business Profile for ORIVON EDGE LTD is created and saved (Software
+company, Old GRA address, phone, website, description); it is not public until
+the owner records the short verification video in the Business Profile app.
+Company directories are not set up.
 
 ### Backlinks added — 26 December 2026
 
@@ -143,10 +150,23 @@ do not see the sign-in panel; the served HTML carries the link.
 - **"More from Orivon Edge" row** added to the footers of swetbox.com.ng,
 nasholi.com, dragons-lair-beta.vercel.app, getcarcelerate.com and
 oapartment.com. It links three sibling products and `/projects`.
-- **Still open:** ndeputa.com (uncommitted work in `AfriStore`), visapaper.com
-(client-owned deploy), thesavwomenfoundation.org, fleetopsx.com and
-projectshieldafrica.acdfglobal.org (no studio deploy path), and dima.africa
-(deploys to cPanel; the footer link is in the JS bundle only).
+- **Still open:** ndeputa.com (uncommitted work in `AfriStore`), fleetopsx.com
+(no local source for the live site), and dima.africa (deploys to cPanel; the
+footer link is in the JS bundle only).
+
+### Backlink pass three — 28 December 2026
+
+- **SAV Women (`thesavwomenfoundation.org`).** Credit added to
+  `src/components/site-footer.tsx`; built and deployed to the
+  `amina-mustaphas-projects` Vercel project. Live HTML shows the credit.
+- **SOS Afrika (`projectshieldafrica.acdfglobal.org`).** Credit added to the
+  landing footer (`web/landing.js`) and four legal pages; deployed with
+  `deploy.sh`. Live `/landing.js` and `/privacy` show the credit.
+- **VisaPaper (`visapaper.com`).** Credit added to the web footer in
+  `src/components/Shell.tsx`; built and deployed with
+  `e2e/tmp/deploy_bluehost.py`, and pushed as commit `06779b7`. Live bundle
+  `assets/index-Cz8OOabD.js` shows the credit. It stays hidden in the app
+  shell (`!APP_UI`).
 
 ### Backlink kit for each project site
 
@@ -210,10 +230,15 @@ getcarcelerate and oapartment. See the table above.
   `future` prop on `BrowserRouter` deleted). `npm audit --omit=dev` now reports
   0 vulnerabilities and the husky pre-push gate passes without `--no-verify`.
   Commit `3f5a931` pushed to `She-Leads-Africa/sla_lms`.
-- Google Search Console and Bing Webmaster Tools: not set up. Needs the
-  owner's login and a DNS or HTML-tag verification.
-- Google Business Profile and company directories: not set up. Needs the
-  owner's login.
+- Google Search Console and Bing Webmaster Tools: set up on 28 December 2026
+  with the Orivon Edge Google account. GSC has the verified Domain property
+  and sitemap submitted; Bing has the site and sitemap submitted but still
+  shows a generic verification error. Bing verification files were added to
+  HQ in commits `00e67df` and `48169ba`.
+- Google Business Profile: created on 28 December 2026 for ORIVON EDGE LTD
+  (Software company, Old GRA address, phone, website, description). Public
+  visibility waits on video verification, which needs the owner.
+- Company directories: not set up.
 - LinkedIn page added to `sameAs` (27 December 2026):
   `https://www.linkedin.com/company/orivonedge`. GitHub org and Instagram are
   also in `sameAs`.
