@@ -97,7 +97,19 @@ its verification screen still shows a generic error despite the CNAME record
 Google Business Profile for ORIVON EDGE LTD is created and saved (Software
 company, Old GRA address, phone, website, description); it is not public until
 the owner records the short verification video in the Business Profile app.
-Company directories are not set up.
+Company directories set up on 28 December 2026 with details from
+orivonedge.com and `public/logo-512.png`:
+
+- Crunchbase: `https://www.crunchbase.com/organization/orivon-edge` (live).
+- F6S: `https://www.f6s.com/orivon-edge1` (live).
+- Clutch: free profile submitted through vendor onboarding; the dashboard shows
+  it under review and not yet published. Clutch normally takes about 3 days to
+  review a manually submitted profile.
+
+GoodFirms account was signed in with Google, but no company listing was
+submitted. DesignRush, Sortlist, Trustpilot, Finelib, Connect Nigeria and NgEX
+were not started. BusinessList.com.ng is paid-only, and Yelp is not useful for
+Nigeria.
 
 ### Backlinks added — 26 December 2026
 
@@ -238,7 +250,9 @@ getcarcelerate and oapartment. See the table above.
 - Google Business Profile: created on 28 December 2026 for ORIVON EDGE LTD
   (Software company, Old GRA address, phone, website, description). Public
   visibility waits on video verification, which needs the owner.
-- Company directories: not set up.
+- Company directories: Crunchbase and F6S profiles are live. Clutch free
+  profile is submitted and under review. GoodFirms account exists; listing and
+  other free directories are still open.
 - LinkedIn page added to `sameAs` (27 December 2026):
   `https://www.linkedin.com/company/orivonedge`. GitHub org and Instagram are
   also in `sameAs`.
