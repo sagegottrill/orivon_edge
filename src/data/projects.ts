@@ -25,6 +25,12 @@ export type Project = {
   audience?: string;
   /** Screenshot of the running product, in `public/projects/`. Only where it was captured. */
   screenshot?: string;
+  /** Direct download for a desktop build, rendered as a download button. */
+  download?: {
+    url: string;
+    label: string;
+    meta?: string;
+  };
   /**
    * Store listings, present only where the listing itself answered 200.
    * A package id from a build file is not a listing — it has to resolve.
@@ -36,6 +42,30 @@ export type Project = {
 };
 
 export const PROJECTS: Project[] = [
+  {
+    slug: "space-analyzer",
+    name: "Space Analyzer",
+    sector: "Desktop software",
+    year: "2026",
+    tagline: "See where your disk space went, and know what is safe to remove.",
+    summary:
+      "Space Analyzer is a local Windows desktop app from ORIVON EDGE. It scans the drive, shows the biggest folders and files, and labels each cleanup item in plain words: safe to remove, check first, use its own tool, or do not delete by hand. Scan data stays on the PC; the only network request is a small update check.",
+    built: [
+      "A full-drive scan with a folder map, large-file list, duplicate finder and cleanup groups.",
+      "Plain-language file guidance, with manual delete blocked for files Windows owns.",
+      "A holding folder for undo, typed confirmation for permanent delete, and protected folders.",
+      "A Windows build that checks for updates on start and never installs them by itself.",
+    ],
+    stack: ["Rust", "Windows", "Local web dashboard"],
+    download: {
+      url: "/downloads/Space-Analyzer-1.0.0.exe",
+      label: "Download for Windows",
+      meta: "Space-Analyzer-1.0.0.exe · 3.6 MB · Windows",
+    },
+    audience:
+      "A Windows user whose drive is filling up and who wants to know what each large file is before removing it.",
+    screenshot: "/projects/space-analyzer.png",
+  },
   {
     slug: "ndeputa",
     name: "Ndepụta",

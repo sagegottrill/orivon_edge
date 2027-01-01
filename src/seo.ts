@@ -14,7 +14,7 @@ import { POSTS, findPost, type Post } from "./data/posts";
 
 export const SITE = "https://www.orivonedge.com";
 /** Bump when page copy or the project list changes, so sitemap lastmod moves. */
-export const CONTENT_UPDATED = "2026-12-27";
+export const CONTENT_UPDATED = "2027-01-01";
 
 /** The studio's own public profiles. */
 export const SOCIAL_PROFILES = [
@@ -647,12 +647,15 @@ export function renderNoscript(route: SeoRoute): string {
     )
     .join("");
 
-  const live = route.path.startsWith("/projects/")
-    ? PROJECTS.find((p) => `/projects/${p.slug}` === route.path && p.url)
+  const matched = route.path.startsWith("/projects/")
+    ? PROJECTS.find((p) => `/projects/${p.slug}` === route.path)
     : undefined;
-  const liveLink = live?.url
-    ? `<p><a href="${escapeAttr(live.url)}" rel="noopener">Visit ${escapeHtml(live.name)}</a></p>`
+  const liveLink = matched?.url
+    ? `<p><a href="${escapeAttr(matched.url)}" rel="noopener">Visit ${escapeHtml(matched.name)}</a></p>`
+    : "";
+  const downloadLink = matched?.download
+    ? `<p><a href="${escapeAttr(matched.download.url)}" download>${escapeHtml(matched.download.label)}</a></p>`
     : "";
 
-  return `<noscript><main><h1>${escapeHtml(route.heading)}</h1><p>${escapeHtml(route.description)}</p>${liveLink}<nav aria-label="Site links"><ul>${links}</ul></nav></main></noscript>`;
+  return `<noscript><main><h1>${escapeHtml(route.heading)}</h1><p>${escapeHtml(route.description)}</p>${liveLink}${downloadLink}<nav aria-label="Site links"><ul>${links}</ul></nav></main></noscript>`;
 }

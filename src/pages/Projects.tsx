@@ -67,8 +67,11 @@ const Projects = () => {
 
                   <span className="hidden font-mono text-[10px] uppercase tracking-[0.16em] text-gray-400 sm:block">
                     {project.sector}
+                    {project.download && (
+                      <span className="mt-1 block text-blue-600">Download</span>
+                    )}
                     {project.url && (
-                      <span className="mt-1 block text-blue-600">Live</span>
+                      <span className={`mt-1 block ${project.download ? "text-gray-400" : "text-blue-600"}`}>Live</span>
                     )}
                     {project.store?.play && (
                       <span className="mt-1 block text-gray-400">Play Store</span>
