@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 
 /**
- * TeraSift external uptime check.
+ * VoidScan external uptime check.
  *
  * Checks the product page, version file, download and feedback API. Sends an
  * alert email through Resend when a check fails and RESEND_API_KEY is set.
@@ -9,7 +9,7 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
  */
 const SITE = process.env.SITE_URL || "https://www.orivonedge.com";
 const ALERT_TO = process.env.ALERT_EMAIL || "support@orivonedge.com";
-const MAIL_FROM = process.env.MAIL_FROM || "TeraSift <support@orivonedge.com>";
+const MAIL_FROM = process.env.MAIL_FROM || "VoidScan <support@orivonedge.com>";
 
 type Check = { name: string; ok: boolean; detail: string };
 
@@ -36,16 +36,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const check = (name: string, ok: boolean, detail: string) => checks.push({ name, ok, detail });
 
   try {
-    const page = await timedFetch(`${SITE}/products/tera-sift`);
+    const page = await timedFetch(`${SITE}/products/voidscan`);
     const html = await page.text();
-    check("product page", page.status === 200 && html.includes("TeraSift"), `status ${page.status}`);
+    check("product page", page.status === 200 && html.includes("VoidScan"), `status ${page.status}`);
   } catch {
     check("product page", false, "request failed");
   }
 
   let versionUrl = "";
   try {
-    const versionRes = await timedFetch(`${SITE}/tera-sift/version.json`);
+    const versionRes = await timedFetch(`${SITE}/voidscan/version.json`);
     const json = (await versionRes.json()) as { version?: string; url?: string };
     versionUrl = json.url || "";
     check(
@@ -73,7 +73,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   try {
-    const api = await timedFetch(`${SITE}/api/tera-sift-feedback`);
+    const api = await timedFetch(`${SITE}/api/voidscan-feedback`);
     const json = (await api.json()) as { items?: unknown[] };
     check("feedback API", api.status === 200 && Array.isArray(json.items), `status ${api.status}`);
   } catch {
@@ -96,8 +96,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         body: JSON.stringify({
           from: MAIL_FROM,
           to: [ALERT_TO],
-          subject: "TeraSift uptime check failed",
-          text: `The TeraSift uptime check found a problem.\n\n${lines}\n\nChecked ${new Date().toISOString()}`,
+          subject: "VoidScan uptime check failed",
+          text: `The VoidScan uptime check found a problem.\n\n${lines}\n\nChecked ${new Date().toISOString()}`,
         }),
       });
       alerted = sent.ok;

@@ -1,7 +1,8 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
+import { enforceRateLimit } from "./_rate-limit.js";
 
 /**
- * TeraSift launch email signup.
+ * VoidScan launch email signup.
  *
  * POST { email } stores the address in orivonedge / sa_launch_emails and sends
  * the welcome note immediately when RESEND_API_KEY is set. GET ?unsubscribe=ID
@@ -12,7 +13,7 @@ const PROJECT = process.env.VITE_APPWRITE_PROJECT_ID || "6ade27c90029cea5748e";
 const KEY = process.env.APPWRITE_API_KEY || "";
 const DB = "orivonedge";
 const COLLECTION = "sa_launch_emails";
-const MAIL_FROM = process.env.MAIL_FROM || "TeraSift <support@orivonedge.com>";
+const MAIL_FROM = process.env.MAIL_FROM || "VoidScan <support@orivonedge.com>";
 const SITE = "https://www.orivonedge.com";
 
 type Row = {
@@ -31,25 +32,10 @@ function headers() {
   };
 }
 
-const hits = new Map<string, { start: number; n: number }>();
-function limited(req: VercelRequest, limit: number, windowMs: number): boolean {
-  const raw = req.headers["x-forwarded-for"];
-  const ip = (Array.isArray(raw) ? raw[0] : raw || "").split(",")[0].trim() || req.socket?.remoteAddress || "unknown";
-  const now = Date.now();
-  if (hits.size > 5000) hits.clear();
-  const entry = hits.get(ip);
-  if (!entry || now - entry.start > windowMs) {
-    hits.set(ip, { start: now, n: 1 });
-    return false;
-  }
-  entry.n += 1;
-  return entry.n > limit;
-}
-
-const WELCOME_SUBJECT = "TeraSift is ready — start with Overview";
+const WELCOME_SUBJECT = "VoidScan is ready — start with Overview";
 const WELCOME_TEXT = `Hello,
 
-Thank you for asking for TeraSift updates.
+Thank you for asking for VoidScan updates.
 
 Three things to try first:
 
@@ -59,9 +45,9 @@ Three things to try first:
 
 Your file names, folder paths and scan results stay on your PC. Usage events and crash reports are off by default and only turn on in Settings.
 
-Download or read the guide: ${SITE}/products/tera-sift
+Download or read the guide: ${SITE}/products/voidscan
 
-Unsubscribe: ${SITE}/api/tera-sift-notify?unsubscribe=__ID__
+Unsubscribe: ${SITE}/api/voidscan-notify?unsubscribe=__ID__
 
 ORIVON EDGE · support@orivonedge.com`;
 
@@ -106,11 +92,18 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res
       .status(200)
       .setHeader("Content-Type", "text/plain; charset=utf-8")
-      .send("You are unsubscribed from TeraSift launch emails.");
+      .send("You are unsubscribed from VoidScan launch emails.");
   }
 
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
-  if (limited(req, 10, 60 * 60_000)) return res.status(429).json({ error: "Too many signup attempts. Try again later." });
+  if (
+    await enforceRateLimit(req, res, {
+      route: "notify",
+      limit: 10,
+      windowMs: 60 * 60_000,
+      message: "Too many signup attempts. Try again later.",
+    })
+  ) return;
 
   const body = (typeof req.body === "string" ? safeParse(req.body) : req.body) ?? {};
   const email = validEmail(body.email);

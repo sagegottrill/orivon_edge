@@ -9,75 +9,143 @@
   },
   "redirects": [
     {
+      "source": "/products/tera-sift",
+      "destination": "/products/voidscan",
+      "permanent": true
+    },
+    {
       "source": "/projects/tera-sift",
-      "destination": "/products/tera-sift",
+      "destination": "/products/voidscan",
+      "permanent": true
+    },
+    {
+      "source": "/projects/tera-sift/feedback",
+      "destination": "/projects/voidscan/feedback",
       "permanent": true
     },
     {
       "source": "/projects/space-analyzer",
-      "destination": "/products/tera-sift",
+      "destination": "/products/voidscan",
       "permanent": true
     },
     {
       "source": "/projects/space-analyzer/feedback",
-      "destination": "/projects/tera-sift/feedback",
+      "destination": "/projects/voidscan/feedback",
       "permanent": true
     },
     {
       "source": "/products/space-analyzer",
-      "destination": "/products/tera-sift",
+      "destination": "/products/voidscan",
       "permanent": true
     },
     {
       "source": "/space-analyzer/version.json",
-      "destination": "/tera-sift/version.json",
+      "destination": "/voidscan/version.json",
+      "permanent": false
+    },
+    {
+      "source": "/tera-sift/version.json",
+      "destination": "/voidscan/version.json",
       "permanent": false
     },
     {
       "source": "/downloads/Space-Analyzer-1.0.0.exe",
-      "destination": "/downloads/TeraSift-1.0.2.exe",
+      "destination": "/downloads/VoidScan-Setup-1.0.3.exe",
       "permanent": true
     },
     {
       "source": "/downloads/Space-Analyzer-1.0.1.exe",
-      "destination": "/downloads/TeraSift-1.0.2.exe",
+      "destination": "/downloads/VoidScan-Setup-1.0.3.exe",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/TeraSift-1.0.2.exe",
+      "destination": "/downloads/VoidScan-Setup-1.0.3.exe",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/TeraSift-Setup-1.0.2.exe",
+      "destination": "/downloads/VoidScan-Setup-1.0.3.exe",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/TeraSift-Setup-1.0.3.exe",
+      "destination": "/downloads/VoidScan-Setup-1.0.3.exe",
+      "permanent": true
+    },
+    {
+      "source": "/products/oapartments",
+      "destination": "/projects/oapartments",
+      "permanent": true
+    },
+    {
+      "source": "/products/nasholi",
+      "destination": "/projects/nasholi",
       "permanent": true
     }
   ],
   "crons": [
     {
-      "path": "/api/tera-sift-lifecycle",
+      "path": "/api/voidscan-lifecycle",
       "schedule": "0 9 * * *"
     },
     {
-      "path": "/api/tera-sift-retention",
+      "path": "/api/voidscan-retention",
       "schedule": "30 3 * * *"
     },
     {
-      "path": "/api/tera-sift-uptime",
+      "path": "/api/voidscan-uptime",
       "schedule": "0 8 * * *"
     }
   ],
   "rewrites": [
     {
       "source": "/api/space-analyzer-event",
-      "destination": "/api/tera-sift-event"
+      "destination": "/api/voidscan-event"
     },
     {
       "source": "/api/space-analyzer-crash",
-      "destination": "/api/tera-sift-crash"
+      "destination": "/api/voidscan-crash"
     },
     {
       "source": "/api/space-analyzer-feedback",
-      "destination": "/api/tera-sift-feedback"
+      "destination": "/api/voidscan-feedback"
     },
     {
       "source": "/api/space-analyzer-notify",
-      "destination": "/api/tera-sift-notify"
+      "destination": "/api/voidscan-notify"
     },
     {
       "source": "/api/space-analyzer-lifecycle",
-      "destination": "/api/tera-sift-lifecycle"
+      "destination": "/api/voidscan-lifecycle"
+    },
+    {
+      "source": "/api/tera-sift-event",
+      "destination": "/api/voidscan-event"
+    },
+    {
+      "source": "/api/tera-sift-crash",
+      "destination": "/api/voidscan-crash"
+    },
+    {
+      "source": "/api/tera-sift-feedback",
+      "destination": "/api/voidscan-feedback"
+    },
+    {
+      "source": "/api/tera-sift-notify",
+      "destination": "/api/voidscan-notify"
+    },
+    {
+      "source": "/api/tera-sift-lifecycle",
+      "destination": "/api/voidscan-lifecycle"
+    },
+    {
+      "source": "/api/tera-sift-retention",
+      "destination": "/api/voidscan-retention"
+    },
+    {
+      "source": "/api/tera-sift-uptime",
+      "destination": "/api/voidscan-uptime"
     },
     {
       "source": "/api/:path*",

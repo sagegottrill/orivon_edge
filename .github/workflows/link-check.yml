@@ -20,11 +20,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node scripts/check-links.mjs
-      - run: node scripts/tera-sift-uptime.mjs
+      - run: node scripts/voidscan-uptime.mjs
       - if: failure()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh issue create \
-            --title "Project link or TeraSift uptime check failed (${{ github.run_id }})" \
-            --body "A project URL or a TeraSift live endpoint did not answer. See the failed run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            --title "Project link or VoidScan uptime check failed (${{ github.run_id }})" \
+            --body "A project URL or a VoidScan live endpoint did not answer. See the failed run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

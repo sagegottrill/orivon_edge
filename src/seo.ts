@@ -304,7 +304,7 @@ const productsListRoute: SeoRoute = (() => {
   const url = page(path);
   const title = "Products — software built and run by Orivon Edge";
   const description =
-    "Software built and run by Orivon Edge, including TeraSift: a local Windows app that shows where disk space went and what is safe to remove.";
+    "Software built and run by Orivon Edge, including VoidScan: a local Windows app that shows where disk space went and what is safe to remove.";
 
   const itemList = {
     "@type": "ItemList",
@@ -540,12 +540,12 @@ const STATIC_DEFS: StaticDef[] = [
     breadcrumb: false,
   },
   {
-    path: "/projects/tera-sift/feedback",
-    label: "TeraSift feedback",
-    title: "TeraSift feedback and launch updates | Orivon Edge",
+    path: "/projects/voidscan/feedback",
+    label: "VoidScan feedback",
+    title: "VoidScan feedback and launch updates | Orivon Edge",
     description:
-      "Report a problem, ask for a feature, or get TeraSift build notes from ORIVON EDGE. No file names or folder paths needed.",
-    heading: "TeraSift feedback and launch updates",
+      "Report a problem, ask for a feature, or get VoidScan build notes from ORIVON EDGE. No file names or folder paths needed.",
+    heading: "VoidScan feedback and launch updates",
     changefreq: "weekly",
     priority: "0.5",
     pageType: "WebPage",
@@ -670,7 +670,7 @@ export const SEO_ROUTES: SeoRoute[] = [
   ...PRODUCTS.map(productRoute),
   projectsListRoute,
   ...PROJECTS.map(projectRoute),
-  staticByPath("/projects/tera-sift/feedback"),
+  staticByPath("/projects/voidscan/feedback"),
   blogListRoute,
   ...POSTS.map(postRoute),
   staticByPath("/join-hub"),

@@ -1,7 +1,8 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
+import { enforceRateLimit } from "./_rate-limit.js";
 
 /**
- * TeraSift opt-in crash reports.
+ * VoidScan opt-in crash reports.
  *
  * Stores app version, OS, architecture and a short crash signature. The
  * signature is scrubbed again here so no file name or path can be stored even
@@ -17,23 +18,7 @@ const DB = "orivonedge";
 const COLLECTION = "sa_crashes";
 
 const ALERT_TO = process.env.ALERT_EMAIL || "support@orivonedge.com";
-const MAIL_FROM = process.env.MAIL_FROM || "TeraSift <support@orivonedge.com>";
-
-/** Small per-instance rate limit. Vercel may run more than one instance. */
-const hits = new Map<string, { start: number; n: number }>();
-function limited(req: VercelRequest, limit: number, windowMs: number): boolean {
-  const raw = req.headers["x-forwarded-for"];
-  const ip = (Array.isArray(raw) ? raw[0] : raw || "").split(",")[0].trim() || req.socket?.remoteAddress || "unknown";
-  const now = Date.now();
-  if (hits.size > 5000) hits.clear();
-  const entry = hits.get(ip);
-  if (!entry || now - entry.start > windowMs) {
-    hits.set(ip, { start: now, n: 1 });
-    return false;
-  }
-  entry.n += 1;
-  return entry.n > limit;
-}
+const MAIL_FROM = process.env.MAIL_FROM || "VoidScan <support@orivonedge.com>";
 
 /** Remove anything that looks like a path or a file name, then cap the text. */
 export function scrubSignature(text: string): string {
@@ -56,7 +41,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
   if (!KEY) return res.status(503).json({ error: "Storage is not configured" });
-  if (limited(req, 60, 60_000)) return res.status(429).json({ error: "Too many crash reports. Try again later." });
+  if (
+    await enforceRateLimit(req, res, {
+      route: "crash",
+      limit: 60,
+      windowMs: 60_000,
+      message: "Too many crash reports. Try again later.",
+    })
+  ) return;
 
   const body = (typeof req.body === "string" ? safeParse(req.body) : req.body) ?? {};
   const version = clean(body.version, 32);
@@ -117,7 +109,7 @@ async function sendAlert(report: {
   const key = process.env.RESEND_API_KEY;
   if (!key) return false;
   const text = [
-    "A TeraSift crash report was received.",
+    "A VoidScan crash report was received.",
     "",
     `Version: ${report.version}`,
     `System: ${report.os} / ${report.arch}`,
@@ -135,7 +127,7 @@ async function sendAlert(report: {
     body: JSON.stringify({
       from: MAIL_FROM,
       to: [ALERT_TO],
-      subject: `[TeraSift] New crash report (v${report.version})`,
+      subject: `[VoidScan] New crash report (v${report.version})`,
       text,
     }),
   });

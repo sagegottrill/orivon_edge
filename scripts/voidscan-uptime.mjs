@@ -1,10 +1,10 @@
 /**
- * Manual TeraSift uptime check.
- * The server endpoint /api/tera-sift-uptime sends an email alert when a check
+ * Manual VoidScan uptime check.
+ * The server endpoint /api/voidscan-uptime sends an email alert when a check
  * fails and RESEND_API_KEY is set. This script runs the same live checks and
  * exits non-zero on failure, so it can also run from a GitHub workflow.
  *
- *   node scripts/tera-sift-uptime.mjs
+ *   node scripts/voidscan-uptime.mjs
  */
 const SITE = process.env.SITE_URL || "https://www.orivonedge.com";
 const results = [];
@@ -21,15 +21,15 @@ async function check(name, fn) {
 }
 
 await check("product page", async () => {
-  const res = await fetch(`${SITE}/products/tera-sift?cb=${Date.now()}`);
+  const res = await fetch(`${SITE}/products/voidscan?cb=${Date.now()}`);
   const html = await res.text();
-  if (res.status !== 200 || !html.includes("TeraSift")) throw new Error(`status ${res.status}`);
+  if (res.status !== 200 || !html.includes("VoidScan")) throw new Error(`status ${res.status}`);
   return `status ${res.status}`;
 });
 
 let versionUrl = "";
 await check("version file", async () => {
-  const res = await fetch(`${SITE}/tera-sift/version.json?cb=${Date.now()}`);
+  const res = await fetch(`${SITE}/voidscan/version.json?cb=${Date.now()}`);
   const json = await res.json();
   if (res.status !== 200 || !json.version) throw new Error(`status ${res.status}`);
   if (!String(json.url || "").startsWith(`${SITE}/downloads/`)) throw new Error("bad download url");
@@ -49,7 +49,7 @@ await check("download exe", async () => {
 });
 
 await check("feedback API", async () => {
-  const res = await fetch(`${SITE}/api/tera-sift-feedback?cb=${Date.now()}`);
+  const res = await fetch(`${SITE}/api/voidscan-feedback?cb=${Date.now()}`);
   const json = await res.json();
   if (res.status !== 200 || !Array.isArray(json.items)) throw new Error(`status ${res.status}`);
   return `${json.items.length} items`;

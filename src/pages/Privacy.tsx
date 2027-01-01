@@ -154,7 +154,7 @@ const Privacy = () => {
           </li>
           <li>
             <strong className="text-white">Optional app usage events and crash reports</strong>{" "}
-            — TeraSift sends a named usage event (for example scan_finished) and the
+            — VoidScan sends a named usage event (for example scan_finished) and the
             app version, or a crash report (app version, Windows version and a crash
             message with paths removed), only when you turn sharing on in the app's
             Settings. They are off by default. No file names, folder paths or scan data
@@ -186,7 +186,7 @@ const Privacy = () => {
           </li>
           <li>
             <strong className="text-white">Feedback and launch email</strong> — if you post
-            on the TeraSift feedback board, the title, details and optional name you
+            on the VoidScan feedback board, the title, details and optional name you
             type; if you ask for launch emails, your email address and the notes we sent
             you.
           </li>

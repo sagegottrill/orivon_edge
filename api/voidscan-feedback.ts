@@ -1,7 +1,8 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
+import { enforceRateLimit } from "./_rate-limit.js";
 
 /**
- * TeraSift public feedback board.
+ * VoidScan public feedback board.
  *
  * GET returns the newest posts. POST adds one. Records live in the ORIVON EDGE
  * Appwrite project (orivonedge / sa_feedback). No account is needed.
@@ -40,21 +41,6 @@ function view(row: Row) {
   };
 }
 
-const hits = new Map<string, { start: number; n: number }>();
-function limited(req: VercelRequest, limit: number, windowMs: number): boolean {
-  const raw = req.headers["x-forwarded-for"];
-  const ip = (Array.isArray(raw) ? raw[0] : raw || "").split(",")[0].trim() || req.socket?.remoteAddress || "unknown";
-  const now = Date.now();
-  if (hits.size > 5000) hits.clear();
-  const entry = hits.get(ip);
-  if (!entry || now - entry.start > windowMs) {
-    hits.set(ip, { start: now, n: 1 });
-    return false;
-  }
-  entry.n += 1;
-  return entry.n > limit;
-}
-
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method === "OPTIONS") return res.status(204).end();
   if (!KEY) return res.status(503).json({ error: "Storage is not configured" });
@@ -80,7 +66,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   if (req.method === "POST") {
-    if (limited(req, 10, 10 * 60_000)) return res.status(429).json({ error: "Too many posts. Try again later." });
+    if (
+      await enforceRateLimit(req, res, {
+        route: "feedback",
+        limit: 10,
+        windowMs: 10 * 60_000,
+        message: "Too many posts. Try again later.",
+      })
+    ) return;
     const body = (typeof req.body === "string" ? safeParse(req.body) : req.body) ?? {};
     const title = clean(body.title, 120);
     const details = clean(body.details, 2000);

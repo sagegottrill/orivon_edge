@@ -12,7 +12,7 @@ import Projects from "./pages/Projects";
 import CaseStudy from "./pages/CaseStudy";
 import Products from "./pages/Products";
 import Product from "./pages/Product";
-import TeraSiftFeedback from "./pages/TeraSiftFeedback";
+import VoidScanFeedback from "./pages/VoidScanFeedback";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import Privacy from "./pages/Privacy";
@@ -36,7 +36,7 @@ const App = () => {
             <Route path="/core-skills-track" element={<CoreSkillsTrack />} />
             <Route path="/corporate-track" element={<CorporateTrack />} />
             <Route path="/projects" element={<Projects />} />
-            <Route path="/projects/tera-sift/feedback" element={<TeraSiftFeedback />} />
+            <Route path="/projects/voidscan/feedback" element={<VoidScanFeedback />} />
             <Route path="/projects/:slug" element={<CaseStudy />} />
             <Route path="/products" element={<Products />} />
             <Route path="/products/:slug" element={<Product />} />

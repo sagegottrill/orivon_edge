@@ -24,7 +24,7 @@ const ITEMS = [
 ];
 
 /** The home-page sections the bar tracks, in document order. */
-const SECTION_IDS = ["about", "programmes"];
+const SECTION_IDS = ["about", "programmes", "products"];
 
 const SectionLink = ({
   to,

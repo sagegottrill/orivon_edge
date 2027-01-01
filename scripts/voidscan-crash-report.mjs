@@ -1,11 +1,11 @@
 /**
- * Group TeraSift crash reports from Appwrite sa_crashes.
+ * Group VoidScan crash reports from Appwrite sa_crashes.
  *
  * Shows count, affected versions and latest time for each signature.
  * Reads APPWRITE_API_KEY from HQ/.env. Never prints the key.
  *
- *   node scripts/tera-sift-crash-report.mjs
- *   node scripts/tera-sift-crash-report.mjs --version 1.0.2
+ *   node scripts/voidscan-crash-report.mjs
+ *   node scripts/voidscan-crash-report.mjs --version 1.0.2
  */
 import { readFile } from "node:fs/promises";
 import path from "node:path";

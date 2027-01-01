@@ -1,0 +1,5 @@
+{
+  "version": "1.0.3",
+  "url": "https://www.orivonedge.com/downloads/VoidScan-Setup-1.0.3.exe",
+  "notes": "VoidScan 1.0.3 copies settings, history, and held items once from the old TeraSift folder, and keeps the one-time legacy SpaceAnalyzer import check. Your files stay on your PC."
+}

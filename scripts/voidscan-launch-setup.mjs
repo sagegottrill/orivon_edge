@@ -1,8 +1,8 @@
 /**
- * Idempotent setup for the TeraSift launch collections in the existing
+ * Idempotent setup for the VoidScan launch collections in the existing
  * ORIVON EDGE Appwrite project. Reads HQ/.env (never commit it).
  *
- *   node scripts/tera-sift-launch-setup.mjs
+ *   node scripts/voidscan-launch-setup.mjs
  */
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -54,7 +54,7 @@ async function api(method, route, body) {
 const COLLECTIONS = [
   {
     id: "sa_events",
-    name: "TeraSift events",
+    name: "VoidScan events",
     attrs: [
       { key: "event", size: 64 },
       { key: "version", size: 32 },
@@ -63,7 +63,7 @@ const COLLECTIONS = [
   },
   {
     id: "sa_crashes",
-    name: "TeraSift crash reports",
+    name: "VoidScan crash reports",
     attrs: [
       { key: "version", size: 32 },
       { key: "os", size: 32 },
@@ -74,7 +74,7 @@ const COLLECTIONS = [
   },
   {
     id: "sa_feedback",
-    name: "TeraSift feedback",
+    name: "VoidScan feedback",
     attrs: [
       { key: "title", size: 120 },
       { key: "details", size: 2000 },
@@ -85,12 +85,21 @@ const COLLECTIONS = [
   },
   {
     id: "sa_launch_emails",
-    name: "TeraSift launch email signups",
+    name: "VoidScan launch email signups",
     attrs: [
       { key: "email", size: 160 },
       { key: "stage", size: 20 },
       { key: "createdAt", size: 32 },
       { key: "lastSentAt", size: 32, required: false },
+    ],
+  },
+  {
+    id: "sa_rate_limits",
+    name: "VoidScan API rate limits",
+    attrs: [
+      { key: "route", size: 32 },
+      { key: "count", type: "integer", min: 0, max: 1_000_000 },
+      { key: "createdAt", size: 32 },
     ],
   },
 ];
@@ -118,13 +127,23 @@ for (const col of COLLECTIONS) {
   );
   for (const attr of col.attrs) {
     if (have.has(attr.key)) continue;
-    const made = await api("POST", `/databases/${DB}/collections/${col.id}/attributes/string`, {
-      key: attr.key,
-      size: attr.size,
-      required: attr.required !== false,
-      allowNull: attr.required === false,
-      default: attr.required === false ? null : undefined,
-    });
+    const type = attr.type || "string";
+    const body =
+      type === "integer"
+        ? {
+            key: attr.key,
+            required: attr.required !== false,
+            min: attr.min ?? 0,
+            max: attr.max ?? 1_000_000,
+          }
+        : {
+            key: attr.key,
+            size: attr.size,
+            required: attr.required !== false,
+            allowNull: attr.required === false,
+            default: attr.required === false ? null : undefined,
+          };
+    const made = await api("POST", `/databases/${DB}/collections/${col.id}/attributes/${type}`, body);
     console.log(
       `  attr ${col.id}.${attr.key}: ${made.status}${made.ok ? "" : " " + made.text.slice(0, 160)}`
     );

@@ -14,10 +14,10 @@ type FeedbackItem = {
   createdAt: string;
 };
 
-const API_FEEDBACK = "/api/tera-sift-feedback";
-const API_NOTIFY = "/api/tera-sift-notify";
+const API_FEEDBACK = "/api/voidscan-feedback";
+const API_NOTIFY = "/api/voidscan-notify";
 
-const TeraSiftFeedback = () => {
+const VoidScanFeedback = () => {
   const [items, setItems] = useState<FeedbackItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
@@ -112,15 +112,15 @@ const TeraSiftFeedback = () => {
       <section className="pt-16">
         <div className="mx-auto max-w-7xl px-5 pt-10 sm:px-8 lg:px-10">
           <Link
-            to="/products/tera-sift"
+            to="/products/voidscan"
             className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-gray-400 transition-colors hover:text-gray-900"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            TeraSift
+            VoidScan
           </Link>
 
           <span className="mt-10 block font-mono text-[11px] uppercase tracking-[0.2em] text-gray-400">
-            TeraSift · Feedback
+            VoidScan · Feedback
           </span>
           <h1 className="mt-5 max-w-[40rem] text-[clamp(2.1rem,4.8vw,3.4rem)] font-medium leading-[1.04] tracking-[-0.03em] text-gray-900">
             Tell us what to fix next.
@@ -288,16 +288,16 @@ const TeraSiftFeedback = () => {
               <ul className="mt-4">
                 <li className="border-b border-gray-200">
                   <Link
-                    to="/products/tera-sift"
+                    to="/products/voidscan"
                     className="group flex items-center justify-between gap-4 py-4 text-[15px] font-medium text-gray-900 transition-colors hover:text-blue-600"
                   >
-                    TeraSift download
+                    VoidScan download
                     <ArrowUpRight className="h-4 w-4 text-gray-400 transition-transform group-hover:-rotate-45 group-hover:text-gray-900" />
                   </Link>
                 </li>
                 <li className="border-b border-gray-200">
                   <a
-                    href={`mailto:${COMPANY.email}?subject=TeraSift%20support`}
+                    href={`mailto:${COMPANY.email}?subject=VoidScan%20support`}
                     className="group flex items-center justify-between gap-4 py-4 text-[15px] font-medium text-gray-900 transition-colors hover:text-blue-600"
                   >
                     Email support
@@ -328,4 +328,4 @@ function formatDate(value: string): string {
   return date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 }
 
-export default TeraSiftFeedback;
+export default VoidScanFeedback;
