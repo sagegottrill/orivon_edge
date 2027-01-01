@@ -35,7 +35,7 @@ const HOME_TITLE =
 const HOME_DESCRIPTION =
   "Orivon Edge Ltd builds software for organisations, government and startups in Nigeria. Technology training, incubation and digital consulting, from Maiduguri.";
 
-type ChangeFreq = "monthly" | "yearly";
+type ChangeFreq = "weekly" | "monthly" | "yearly";
 
 export type SeoRoute = {
   path: string;
@@ -426,6 +426,17 @@ const STATIC_DEFS: StaticDef[] = [
     breadcrumb: false,
   },
   {
+    path: "/projects/space-analyzer/feedback",
+    label: "Space Analyzer feedback",
+    title: "Space Analyzer feedback and launch updates | Orivon Edge",
+    description:
+      "Report a problem, ask for a feature, or get Space Analyzer build notes from ORIVON EDGE. No file names or folder paths needed.",
+    heading: "Space Analyzer feedback and launch updates",
+    changefreq: "weekly",
+    priority: "0.5",
+    pageType: "WebPage",
+  },
+  {
     path: "/core-skills-track",
     label: "Core Skills Track",
     title: "Core Skills Track — AI, cloud, data and cybersecurity training | Orivon Edge",
@@ -534,31 +545,32 @@ const staticRoute = (def: StaticDef): SeoRoute => {
 };
 
 const STATIC_ROUTES: SeoRoute[] = STATIC_DEFS.map(staticRoute);
+const staticByPath = (path: string): SeoRoute => STATIC_ROUTES.find((r) => r.path === path)!;
 
 /** Every indexable route on the site, in sitemap order. */
 export const SEO_ROUTES: SeoRoute[] = [
-  STATIC_ROUTES[0],
-  STATIC_ROUTES[1],
-  STATIC_ROUTES[2],
+  staticByPath("/"),
+  staticByPath("/core-skills-track"),
+  staticByPath("/corporate-track"),
   projectsListRoute,
   ...PROJECTS.map(projectRoute),
+  staticByPath("/projects/space-analyzer/feedback"),
   blogListRoute,
   ...POSTS.map(postRoute),
-  STATIC_ROUTES[3],
-  STATIC_ROUTES[4],
-  STATIC_ROUTES[5],
-  STATIC_ROUTES[6],
-  STATIC_ROUTES[7],
+  staticByPath("/join-hub"),
+  staticByPath("/company"),
+  staticByPath("/contact"),
+  staticByPath("/privacy"),
+  staticByPath("/account-deletion"),
 ];
 
 /** Look up one route by pathname (no trailing slash). Undefined for a 404. */
 export function getSeoRoute(pathname: string): SeoRoute | undefined {
   const clean =
     pathname !== "/" && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
-  if (clean.startsWith("/projects/")) {
-    const project = findProject(clean.slice("/projects/".length));
-    return project ? projectRoute(project) : undefined;
-  }
+  const exact = SEO_ROUTES.find((route) => route.path === clean);
+  if (exact) return exact;
+  if (clean.startsWith("/projects/")) return undefined;
   if (clean.startsWith("/blog/")) {
     const post = findPost(clean.slice("/blog/".length));
     return post ? postRoute(post) : undefined;

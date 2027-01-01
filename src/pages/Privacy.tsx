@@ -55,7 +55,7 @@ const Privacy = () => {
           Legal
         </p>
         <h1 className="text-[clamp(1.8rem,3.6vw,2.6rem)] md:text-[clamp(2.1rem,4.6vw,3.4rem)] font-medium mb-4">Privacy policy</h1>
-        <p className="text-gray-500 mb-10">Last updated: 5 December 2026 · Version 1.1</p>
+        <p className="text-gray-500 mb-10">Last updated: 1 January 2027 · Version 1.2</p>
 
         <P>
           This policy explains what personal data Orivon Edge collects, why we collect
@@ -152,6 +152,14 @@ const Privacy = () => {
             count of visits collected by our host, Vercel Analytics. It does not identify
             you.
           </li>
+          <li>
+            <strong className="text-white">Optional app usage events and crash reports</strong>{" "}
+            — Space Analyzer sends a named usage event (for example scan_finished) and the
+            app version, or a crash report (app version, Windows version and a crash
+            message with paths removed), only when you turn sharing on in the app's
+            Settings. They are off by default. No file names, folder paths or scan data
+            are sent.
+          </li>
         </UL>
 
         <H3>3.3 Information in applications we publish</H3>
@@ -175,6 +183,12 @@ const Privacy = () => {
           <li>
             <strong className="text-white">Diagnostics</strong> — crash and error reports,
             where the application or the platform provides them.
+          </li>
+          <li>
+            <strong className="text-white">Feedback and launch email</strong> — if you post
+            on the Space Analyzer feedback board, the title, details and optional name you
+            type; if you ask for launch emails, your email address and the notes we sent
+            you.
           </li>
         </UL>
 

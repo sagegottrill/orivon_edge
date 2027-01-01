@@ -7,6 +7,12 @@
       "maxDuration": 10
     }
   },
+  "crons": [
+    {
+      "path": "/api/space-analyzer-lifecycle",
+      "schedule": "0 9 * * *"
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/:path*",
