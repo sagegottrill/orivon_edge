@@ -14,6 +14,12 @@ const LATEST = LATEST_SLUGS.map((slug) => PROJECTS.find((p) => p.slug === slug))
     (p): p is (typeof PROJECTS)[number] => Boolean(p),
 );
 
+/** The studio's own products, shown in their own section on the home page. */
+const OWN_PRODUCT_SLUGS = ["tera-sift"];
+const OWN_PRODUCTS = OWN_PRODUCT_SLUGS.map((slug) => PROJECTS.find((p) => p.slug === slug)).filter(
+    (p): p is (typeof PROJECTS)[number] => Boolean(p),
+);
+
 
 const PARTNERS = [
   { src: "/partners/bictda.webp", alt: "BICTDA" },
@@ -276,7 +282,67 @@ const Home: React.FC = () => {
                 </div>
             </section>
 
-            {/* The Orivon Toolkit products (North, Deckly, Deep Reveal) were removed on 27 November 2026. */}
+            {/* Products */}
+            <section id="products" className="scroll-mt-16 border-t border-gray-200 bg-white py-20 lg:py-28">
+                <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+                    <div className="flex flex-wrap items-end justify-between gap-8">
+                        <div>
+                            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-gray-400">
+                                // Products
+                            </span>
+                            <h2 className="mt-5 text-[clamp(1.8rem,3.6vw,2.8rem)] font-medium leading-[1.05] tracking-[-0.03em] text-gray-900">
+                                Our products.
+                                <br />
+                                <span className="text-gray-400">Made by ORIVON EDGE.</span>
+                            </h2>
+                        </div>
+                        <p className="max-w-[26rem] text-[15px] leading-relaxed text-gray-600">
+                            Software we build and run ourselves.
+                        </p>
+                    </div>
+
+                    <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                        {OWN_PRODUCTS.map((product) => (
+                            <Link
+                                key={product.slug}
+                                to={`/projects/${product.slug}`}
+                                className="group flex flex-col overflow-hidden border border-gray-200 bg-white transition-colors duration-200 hover:border-gray-900"
+                            >
+                                {product.screenshot && (
+                                    <div className="aspect-[16/10] overflow-hidden border-b border-gray-200 bg-gray-50">
+                                        <img
+                                            src={product.screenshot}
+                                            alt={`${product.name} dashboard`}
+                                            loading="lazy"
+                                            decoding="async"
+                                            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                                        />
+                                    </div>
+                                )}
+                                <div className="flex flex-1 flex-col justify-between gap-8 p-7">
+                                    <div>
+                                        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-gray-400">
+                                            {product.sector} · {product.year}
+                                        </span>
+                                        <h3 className="mt-4 text-[26px] font-medium leading-tight tracking-[-0.02em] text-gray-900 transition-colors duration-200 group-hover:text-blue-600">
+                                            {product.name}
+                                        </h3>
+                                        <p className="mt-3 text-[15px] leading-relaxed text-gray-600">
+                                            {product.tagline}
+                                        </p>
+                                    </div>
+                                    <span className="inline-flex w-fit items-center gap-3 rounded-full border border-gray-300 py-2 pl-5 pr-2 text-sm font-medium text-gray-900 transition-colors duration-200 group-hover:border-gray-900">
+                                        View product
+                                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 text-white transition-transform duration-200 ease-out group-hover:-rotate-45">
+                                            <ArrowUpRight className="h-3.5 w-3.5" />
+                                        </span>
+                                    </span>
+                                </div>
+                            </Link>
+                        ))}
+                    </div>
+                </div>
+            </section>
 
 {/* Section Separator */}
             <div className="bg-white">
