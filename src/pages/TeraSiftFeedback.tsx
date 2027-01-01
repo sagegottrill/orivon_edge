@@ -14,10 +14,10 @@ type FeedbackItem = {
   createdAt: string;
 };
 
-const API_FEEDBACK = "/api/space-analyzer-feedback";
-const API_NOTIFY = "/api/space-analyzer-notify";
+const API_FEEDBACK = "/api/tera-sift-feedback";
+const API_NOTIFY = "/api/tera-sift-notify";
 
-const SpaceAnalyzerFeedback = () => {
+const TeraSiftFeedback = () => {
   const [items, setItems] = useState<FeedbackItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
@@ -112,15 +112,15 @@ const SpaceAnalyzerFeedback = () => {
       <section className="pt-16">
         <div className="mx-auto max-w-7xl px-5 pt-10 sm:px-8 lg:px-10">
           <Link
-            to="/projects/space-analyzer"
+            to="/projects/tera-sift"
             className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-gray-400 transition-colors hover:text-gray-900"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Space Analyzer
+            TeraSift
           </Link>
 
           <span className="mt-10 block font-mono text-[11px] uppercase tracking-[0.2em] text-gray-400">
-            Space Analyzer · Feedback
+            TeraSift · Feedback
           </span>
           <h1 className="mt-5 max-w-[40rem] text-[clamp(2.1rem,4.8vw,3.4rem)] font-medium leading-[1.04] tracking-[-0.03em] text-gray-900">
             Tell us what to fix next.
@@ -253,12 +253,12 @@ const SpaceAnalyzerFeedback = () => {
                 and a safe cleanup check on day seven. Unsubscribe at any time.
               </p>
               <form onSubmit={signup} className="mt-6 border-t border-gray-200">
-                <label className="block border-b border-gray-200 py-4" htmlFor="sa-email">
+                <label className="block border-b border-gray-200 py-4" htmlFor="ts-email">
                   <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-gray-400">
                     Email
                   </span>
                   <input
-                    id="sa-email"
+                    id="ts-email"
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -288,16 +288,16 @@ const SpaceAnalyzerFeedback = () => {
               <ul className="mt-4">
                 <li className="border-b border-gray-200">
                   <Link
-                    to="/projects/space-analyzer"
+                    to="/projects/tera-sift"
                     className="group flex items-center justify-between gap-4 py-4 text-[15px] font-medium text-gray-900 transition-colors hover:text-blue-600"
                   >
-                    Space Analyzer download
+                    TeraSift download
                     <ArrowUpRight className="h-4 w-4 text-gray-400 transition-transform group-hover:-rotate-45 group-hover:text-gray-900" />
                   </Link>
                 </li>
                 <li className="border-b border-gray-200">
                   <a
-                    href={`mailto:${COMPANY.email}?subject=Space%20Analyzer%20support`}
+                    href={`mailto:${COMPANY.email}?subject=TeraSift%20support`}
                     className="group flex items-center justify-between gap-4 py-4 text-[15px] font-medium text-gray-900 transition-colors hover:text-blue-600"
                   >
                     Email support
@@ -328,4 +328,4 @@ function formatDate(value: string): string {
   return date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 }
 
-export default SpaceAnalyzerFeedback;
+export default TeraSiftFeedback;

@@ -1,8 +1,8 @@
 /**
- * Idempotent setup for the Space Analyzer launch collections in the existing
+ * Idempotent setup for the TeraSift launch collections in the existing
  * ORIVON EDGE Appwrite project. Reads HQ/.env (never commit it).
  *
- *   node scripts/space-analyzer-launch-setup.mjs
+ *   node scripts/tera-sift-launch-setup.mjs
  */
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -54,7 +54,7 @@ async function api(method, route, body) {
 const COLLECTIONS = [
   {
     id: "sa_events",
-    name: "Space Analyzer events",
+    name: "TeraSift events",
     attrs: [
       { key: "event", size: 64 },
       { key: "version", size: 32 },
@@ -63,7 +63,7 @@ const COLLECTIONS = [
   },
   {
     id: "sa_crashes",
-    name: "Space Analyzer crash reports",
+    name: "TeraSift crash reports",
     attrs: [
       { key: "version", size: 32 },
       { key: "os", size: 32 },
@@ -74,7 +74,7 @@ const COLLECTIONS = [
   },
   {
     id: "sa_feedback",
-    name: "Space Analyzer feedback",
+    name: "TeraSift feedback",
     attrs: [
       { key: "title", size: 120 },
       { key: "details", size: 2000 },
@@ -85,7 +85,7 @@ const COLLECTIONS = [
   },
   {
     id: "sa_launch_emails",
-    name: "Space Analyzer launch email signups",
+    name: "TeraSift launch email signups",
     attrs: [
       { key: "email", size: 160 },
       { key: "stage", size: 20 },

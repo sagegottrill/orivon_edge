@@ -10,7 +10,7 @@ import JoinHub from "./pages/JoinHub";
 import Company from "./pages/Company";
 import Projects from "./pages/Projects";
 import CaseStudy from "./pages/CaseStudy";
-import SpaceAnalyzerFeedback from "./pages/SpaceAnalyzerFeedback";
+import TeraSiftFeedback from "./pages/TeraSiftFeedback";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import Privacy from "./pages/Privacy";
@@ -34,7 +34,7 @@ const App = () => {
             <Route path="/core-skills-track" element={<CoreSkillsTrack />} />
             <Route path="/corporate-track" element={<CorporateTrack />} />
             <Route path="/projects" element={<Projects />} />
-            <Route path="/projects/space-analyzer/feedback" element={<SpaceAnalyzerFeedback />} />
+            <Route path="/projects/tera-sift/feedback" element={<TeraSiftFeedback />} />
             <Route path="/projects/:slug" element={<CaseStudy />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />

@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 
 /**
- * Space Analyzer lifecycle email series (daily Vercel cron).
+ * TeraSift lifecycle email series (daily Vercel cron).
  *
  * Sends the welcome note if it is still due, then the day-2 and day-7 notes.
  * Uses the ORIVON EDGE Resend account when RESEND_API_KEY is set; without the
@@ -12,7 +12,7 @@ const PROJECT = process.env.VITE_APPWRITE_PROJECT_ID || "6ade27c90029cea5748e";
 const KEY = process.env.APPWRITE_API_KEY || "";
 const DB = "orivonedge";
 const COLLECTION = "sa_launch_emails";
-const MAIL_FROM = process.env.MAIL_FROM || "Space Analyzer <support@orivonedge.com>";
+const MAIL_FROM = process.env.MAIL_FROM || "TeraSift <support@orivonedge.com>";
 const SITE = "https://www.orivonedge.com";
 
 type Row = {
@@ -33,10 +33,10 @@ function headers() {
 
 const NOTES = {
   welcome: {
-    subject: "Space Analyzer is ready — start with Overview",
+    subject: "TeraSift is ready — start with Overview",
     body: `Hello,
 
-Thank you for asking for Space Analyzer updates.
+Thank you for asking for TeraSift updates.
 
 Three things to try first:
 
@@ -46,21 +46,21 @@ Three things to try first:
 
 Your file names, folder paths and scan results stay on your PC. Usage events and crash reports are off by default and only turn on in Settings.
 
-Download or read the guide: ${SITE}/projects/space-analyzer`,
+Download or read the guide: ${SITE}/projects/tera-sift`,
   },
   day2: {
-    subject: "What Windows owns — and why Space Analyzer will not touch it",
+    subject: "What Windows owns — and why TeraSift will not touch it",
     body: `Hello,
 
 A quick note for day two.
 
 Some of the biggest items on a Windows drive belong to Windows: hibernation, virtual memory, Windows.old, Windows Update cleanup, WinSxS and restore points. Deleting these by hand can break sleep, updates or recovery.
 
-Space Analyzer never selects or deletes them. Open Cleanup and read the "Windows owns this item" cards. Each card gives the exact Settings path or command to use instead.
+TeraSift never selects or deletes them. Open Cleanup and read the "Windows owns this item" cards. Each card gives the exact Settings path or command to use instead.
 
 If you are unsure about any other file, click its label or leave it alone. The app is built to make the safe choice the easy one.
 
-Read the guide: ${SITE}/projects/space-analyzer`,
+Read the guide: ${SITE}/projects/tera-sift`,
   },
   day7: {
     subject: "Free space without deleting the wrong thing",
@@ -72,7 +72,7 @@ One week in. Three checks that usually free real space safely:
 2. Use Preview items on the Recycle Bin card before you empty it. Emptying is permanent.
 3. Move big items to Hold for undo first. Restore puts them back. Purge needs you to type DELETE.
 
-If something is unclear or missing, write on the feedback board: ${SITE}/projects/space-analyzer/feedback
+If something is unclear or missing, write on the feedback board: ${SITE}/projects/tera-sift/feedback
 
 Reply to this email for support.
 
@@ -97,7 +97,7 @@ async function sendMail(to: string, subject: string, text: string): Promise<bool
 function withFooter(text: string, id: string): string {
   return `${text}
 
-Unsubscribe: ${SITE}/api/space-analyzer-notify?unsubscribe=${id}`;
+Unsubscribe: ${SITE}/api/tera-sift-notify?unsubscribe=${id}`;
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {

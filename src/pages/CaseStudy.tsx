@@ -119,9 +119,9 @@ const CaseStudy = () => {
                       </a>
                     )}
 
-                    {project.slug === "space-analyzer" && (
+                    {project.slug === "tera-sift" && (
                       <Link
-                        to="/projects/space-analyzer/feedback"
+                        to="/projects/tera-sift/feedback"
                         className="group inline-flex items-center gap-3 rounded-full border border-gray-300 py-2 pl-5 pr-2 text-sm font-medium text-gray-900 transition-colors duration-200 hover:border-gray-900"
                       >
                         Feedback board

@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 
 /**
- * Space Analyzer opt-in usage events.
+ * TeraSift opt-in usage events.
  *
  * Accepts only a named event from the fixed list and the app version. Any other
  * field (a file name, a path, scan data) is ignored and never stored.

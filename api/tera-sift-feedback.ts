@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 
 /**
- * Space Analyzer public feedback board.
+ * TeraSift public feedback board.
  *
  * GET returns the newest posts. POST adds one. Records live in the ORIVON EDGE
  * Appwrite project (orivonedge / sa_feedback). No account is needed.

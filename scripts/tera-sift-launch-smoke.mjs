@@ -1,8 +1,8 @@
 /**
- * Live smoke check for the Space Analyzer launch stack.
+ * Live smoke check for the TeraSift launch stack.
  * Creates a few temporary records, checks them, then removes them.
  *
- *   node scripts/space-analyzer-launch-smoke.mjs
+ *   node scripts/tera-sift-launch-smoke.mjs
  */
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -69,41 +69,41 @@ async function site(pathname, init) {
 
 // Pages and files
 {
-  const r = await site("/projects/space-analyzer/feedback");
+  const r = await site("/projects/tera-sift/feedback");
   const html = await r.text();
   assert(
-    r.status === 200 && html.includes("Space Analyzer feedback and launch updates"),
+    r.status === 200 && html.includes("TeraSift feedback and launch updates"),
     "feedback page is live"
   );
 }
 {
-  const r = await site("/projects/space-analyzer");
+  const r = await site("/projects/tera-sift");
   const html = await r.text();
-  assert(r.status === 200 && html.includes("Space-Analyzer-1.0.1.exe"), "product page lists 1.0.1 download");
+  assert(r.status === 200 && html.includes("TeraSift-1.0.2.exe"), "product page lists 1.0.2 download");
 }
 {
-  const r = await site("/space-analyzer/version.json");
+  const r = await site("/tera-sift/version.json");
   const j = await r.json();
-  assert(r.status === 200 && j.version === "1.0.1", "version file is 1.0.1");
-  assert(j.url === `${SITE}/downloads/Space-Analyzer-1.0.1.exe`, "version file points at the exe");
+  assert(r.status === 200 && j.version === "1.0.2", "version file is 1.0.2");
+  assert(j.url === `${SITE}/downloads/TeraSift-1.0.2.exe`, "version file points at the exe");
 }
 {
-  const r = await site("/downloads/Space-Analyzer-1.0.1.exe", { method: "GET" });
+  const r = await site("/downloads/TeraSift-1.0.2.exe", { method: "GET" });
   const bytes = new Uint8Array(await r.arrayBuffer());
   assert(r.status === 200, "download exe answers 200");
-  assert(bytes.length === 3726848, "download exe size is 3726848");
+  assert(bytes.length === 3726336, "download exe size is 3726336");
   assert((r.headers.get("content-disposition") || "").includes("attachment"), "download is an attachment");
 }
 {
   const r = await site("/sitemap.xml");
   const xml = await r.text();
-  assert(r.status === 200 && xml.includes("/projects/space-analyzer/feedback"), "sitemap includes the feedback page");
+  assert(r.status === 200 && xml.includes("/projects/tera-sift/feedback"), "sitemap includes the feedback page");
 }
 
 // Usage event: extra fields must be ignored and never stored
 {
   const version = `0.0.0-smoke-${Date.now()}`;
-  const res = await fetch(`${SITE}/api/space-analyzer-event?cb=${Date.now()}`, {
+  const res = await fetch(`${SITE}/api/tera-sift-event?cb=${Date.now()}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -124,10 +124,10 @@ async function site(pathname, init) {
   await del("sa_events", row.$id);
 }
 {
-  const bad = await fetch(`${SITE}/api/space-analyzer-event?cb=${Date.now()}`, {
+  const bad = await fetch(`${SITE}/api/tera-sift-event?cb=${Date.now()}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ event: "C:\\Users\\Smoke\\notes.txt", version: "1.0.1" }),
+    body: JSON.stringify({ event: "C:\\Users\\Smoke\\notes.txt", version: "1.0.2" }),
   });
   assert(bad.status === 400, "event endpoint rejects unknown events");
 }
@@ -135,7 +135,7 @@ async function site(pathname, init) {
 // Crash report: paths scrubbed on the server too
 {
   const version = `0.0.0-smoke-${Date.now()}`;
-  const res = await fetch(`${SITE}/api/space-analyzer-crash?cb=${Date.now()}`, {
+  const res = await fetch(`${SITE}/api/tera-sift-crash?cb=${Date.now()}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -159,7 +159,7 @@ async function site(pathname, init) {
 // Feedback board
 {
   const title = `Smoke check ${Date.now()}`;
-  const res = await fetch(`${SITE}/api/space-analyzer-feedback?cb=${Date.now()}`, {
+  const res = await fetch(`${SITE}/api/tera-sift-feedback?cb=${Date.now()}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ title, details: "Temporary smoke note. Safe to delete.", name: "Smoke" }),
@@ -167,7 +167,7 @@ async function site(pathname, init) {
   const j = await res.json();
   assert(res.status === 201 && j.item && j.item.title === title, "feedback post saves");
   const id = j.item.id;
-  const listRes = await fetch(`${SITE}/api/space-analyzer-feedback?cb=${Date.now()}`);
+  const listRes = await fetch(`${SITE}/api/tera-sift-feedback?cb=${Date.now()}`);
   const lj = await listRes.json();
   assert(listRes.status === 200 && (lj.items || []).some((i) => i.id === id), "feedback appears in the public list");
   await del("sa_feedback", id);
@@ -176,7 +176,7 @@ async function site(pathname, init) {
 // Launch email signup and unsubscribe (no send without RESEND_API_KEY)
 {
   const email = `smoke-${Date.now()}@example.com`;
-  const res = await fetch(`${SITE}/api/space-analyzer-notify?cb=${Date.now()}`, {
+  const res = await fetch(`${SITE}/api/tera-sift-notify?cb=${Date.now()}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ email }),
@@ -186,7 +186,7 @@ async function site(pathname, init) {
   const rows = (await listLatest("sa_launch_emails")).filter((d) => d.email === email);
   assert(rows.length === 1 && rows[0].stage === "new", "signup stored with stage new");
   const id = rows[0].$id;
-  const un = await fetch(`${SITE}/api/space-analyzer-notify?unsubscribe=${encodeURIComponent(id)}&cb=${Date.now()}`);
+  const un = await fetch(`${SITE}/api/tera-sift-notify?unsubscribe=${encodeURIComponent(id)}&cb=${Date.now()}`);
   assert(un.status === 200, "unsubscribe link answers 200");
   const after = (await listLatest("sa_launch_emails")).filter((d) => d.$id === id);
   assert(after.length === 0, "unsubscribe removes the signup");
@@ -194,7 +194,7 @@ async function site(pathname, init) {
 
 // Lifecycle cron endpoint reports not configured (no key)
 {
-  const res = await fetch(`${SITE}/api/space-analyzer-lifecycle?cb=${Date.now()}`);
+  const res = await fetch(`${SITE}/api/tera-sift-lifecycle?cb=${Date.now()}`);
   const j = await res.json();
   assert(res.status === 200 && j.configured === false && j.sent === 0, "lifecycle sender reports RESEND_API_KEY missing");
 }

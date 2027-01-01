@@ -7,13 +7,60 @@
       "maxDuration": 10
     }
   },
+  "redirects": [
+    {
+      "source": "/projects/space-analyzer",
+      "destination": "/projects/tera-sift",
+      "permanent": true
+    },
+    {
+      "source": "/projects/space-analyzer/feedback",
+      "destination": "/projects/tera-sift/feedback",
+      "permanent": true
+    },
+    {
+      "source": "/space-analyzer/version.json",
+      "destination": "/tera-sift/version.json",
+      "permanent": false
+    },
+    {
+      "source": "/downloads/Space-Analyzer-1.0.0.exe",
+      "destination": "/downloads/TeraSift-1.0.2.exe",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/Space-Analyzer-1.0.1.exe",
+      "destination": "/downloads/TeraSift-1.0.2.exe",
+      "permanent": true
+    }
+  ],
   "crons": [
     {
-      "path": "/api/space-analyzer-lifecycle",
+      "path": "/api/tera-sift-lifecycle",
       "schedule": "0 9 * * *"
     }
   ],
   "rewrites": [
+    {
+      "source": "/api/space-analyzer-event",
+      "destination": "/api/tera-sift-event"
+    },
+    {
+      "source": "/api/space-analyzer-crash",
+      "destination": "/api/tera-sift-crash"
+    },
+    {
+      "source": "/api/space-analyzer-feedback",
+      "destination": "/api/tera-sift-feedback"
+    },
+    {
+      "source": "/api/space-analyzer-notify",
+      "destination": "/api/tera-sift-notify"
+    },
+    {
+      "source": "/api/space-analyzer-lifecycle",
+      "destination": "/api/tera-sift-lifecycle"
+    },
     {
       "source": "/api/:path*",
       "destination": "/api/:path*"

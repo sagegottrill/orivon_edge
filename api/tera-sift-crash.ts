@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 
 /**
- * Space Analyzer opt-in crash reports.
+ * TeraSift opt-in crash reports.
  *
  * Stores app version, OS, architecture and a short crash signature. The
  * signature is scrubbed again here so no file name or path can be stored even
@@ -17,7 +17,7 @@ const DB = "orivonedge";
 const COLLECTION = "sa_crashes";
 
 const ALERT_TO = process.env.ALERT_EMAIL || "support@orivonedge.com";
-const MAIL_FROM = process.env.MAIL_FROM || "Space Analyzer <support@orivonedge.com>";
+const MAIL_FROM = process.env.MAIL_FROM || "TeraSift <support@orivonedge.com>";
 
 /** Remove anything that looks like a path or a file name, then cap the text. */
 export function scrubSignature(text: string): string {
@@ -100,7 +100,7 @@ async function sendAlert(report: {
   const key = process.env.RESEND_API_KEY;
   if (!key) return false;
   const text = [
-    "A Space Analyzer crash report was received.",
+    "A TeraSift crash report was received.",
     "",
     `Version: ${report.version}`,
     `System: ${report.os} / ${report.arch}`,
@@ -118,7 +118,7 @@ async function sendAlert(report: {
     body: JSON.stringify({
       from: MAIL_FROM,
       to: [ALERT_TO],
-      subject: `[Space Analyzer] New crash report (v${report.version})`,
+      subject: `[TeraSift] New crash report (v${report.version})`,
       text,
     }),
   });
