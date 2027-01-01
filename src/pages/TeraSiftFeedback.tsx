@@ -112,7 +112,7 @@ const TeraSiftFeedback = () => {
       <section className="pt-16">
         <div className="mx-auto max-w-7xl px-5 pt-10 sm:px-8 lg:px-10">
           <Link
-            to="/projects/tera-sift"
+            to="/products/tera-sift"
             className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-gray-400 transition-colors hover:text-gray-900"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
@@ -288,7 +288,7 @@ const TeraSiftFeedback = () => {
               <ul className="mt-4">
                 <li className="border-b border-gray-200">
                   <Link
-                    to="/projects/tera-sift"
+                    to="/products/tera-sift"
                     className="group flex items-center justify-between gap-4 py-4 text-[15px] font-medium text-gray-900 transition-colors hover:text-blue-600"
                   >
                     TeraSift download

@@ -9,7 +9,8 @@
  * for Node.
  */
 import { COMPANY } from "./lib/company";
-import { PROJECTS, findProject, type Project } from "./data/projects";
+import { PROJECTS, type Project } from "./data/projects";
+import { PRODUCTS } from "./data/products";
 import { POSTS, findPost, type Post } from "./data/posts";
 
 export const SITE = "https://www.orivonedge.com";
@@ -150,13 +151,19 @@ const breadcrumbNode = (path: string, label: string) => {
   const trail: Array<{ name: string; item: string }> =
     path === "/"
       ? [{ name: "Home", item: `${SITE}/` }]
-      : path.startsWith("/projects/")
+      : path.startsWith("/products/")
         ? [
             { name: "Home", item: `${SITE}/` },
-            { name: "Projects", item: `${SITE}/projects` },
+            { name: "Products", item: `${SITE}/products` },
             { name: label, item: page(path) },
           ]
-        : path.startsWith("/blog/")
+        : path.startsWith("/projects/")
+          ? [
+              { name: "Home", item: `${SITE}/` },
+              { name: "Projects", item: `${SITE}/projects` },
+              { name: label, item: page(path) },
+            ]
+          : path.startsWith("/blog/")
           ? [
               { name: "Home", item: `${SITE}/` },
               { name: "Writing", item: `${SITE}/blog` },
@@ -238,6 +245,113 @@ const projectRoute = (project: Project): SeoRoute => {
     },
   };
 };
+
+const productRoute = (product: Project): SeoRoute => {
+  const path = `/products/${product.slug}`;
+  const url = page(path);
+  const title = `${product.name} — ${product.tagline} | Orivon Edge`;
+  const description = product.summary;
+
+  const productNode = {
+    "@type": "CreativeWork",
+    "@id": `${url}#product`,
+    name: product.name,
+    headline: product.tagline,
+    description: product.summary,
+    genre: product.sector,
+    creator: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    url: product.url ?? url,
+    ...(product.download ? { downloadUrl: `${SITE}${product.download.url}` } : {}),
+  };
+
+  const webPage = {
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: title,
+    description,
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": ORG_ID },
+    mainEntity: { "@id": `${url}#product` },
+    inLanguage: "en-NG",
+  };
+
+  return {
+    path,
+    title,
+    description,
+    changefreq: "monthly",
+    priority: "0.8",
+    ogType: "article",
+    pageType: "WebPage",
+    heading: `${product.name} — ${product.tagline}`,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        organizationNode(),
+        websiteNode(),
+        webPage,
+        productNode,
+        breadcrumbNode(path, product.name),
+      ],
+    },
+  };
+};
+
+const productsListRoute: SeoRoute = (() => {
+  const path = "/products";
+  const url = page(path);
+  const title = "Products — software built and run by Orivon Edge";
+  const description =
+    "Software built and run by Orivon Edge, including TeraSift: a local Windows app that shows where disk space went and what is safe to remove.";
+
+  const itemList = {
+    "@type": "ItemList",
+    "@id": `${url}#products`,
+    name: "Orivon Edge products",
+    numberOfItems: PRODUCTS.length,
+    itemListElement: PRODUCTS.map((product, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: product.name,
+      description: product.tagline,
+      url: `${SITE}/products/${product.slug}`,
+    })),
+  };
+
+  const webPage = {
+    "@type": "CollectionPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: title,
+    description,
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": ORG_ID },
+    mainEntity: itemList,
+    inLanguage: "en-NG",
+  };
+
+  return {
+    path,
+    title,
+    description,
+    changefreq: "monthly",
+    priority: "0.9",
+    ogType: "website",
+    pageType: "CollectionPage",
+    heading: "Products built and run by Orivon Edge",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        organizationNode(),
+        websiteNode(),
+        webPage,
+        breadcrumbNode(path, "Products"),
+      ],
+    },
+  };
+})();
 
 const projectsListRoute: SeoRoute = (() => {
   const path = "/projects";
@@ -552,6 +666,8 @@ export const SEO_ROUTES: SeoRoute[] = [
   staticByPath("/"),
   staticByPath("/core-skills-track"),
   staticByPath("/corporate-track"),
+  productsListRoute,
+  ...PRODUCTS.map(productRoute),
   projectsListRoute,
   ...PROJECTS.map(projectRoute),
   staticByPath("/projects/tera-sift/feedback"),
@@ -571,6 +687,7 @@ export function getSeoRoute(pathname: string): SeoRoute | undefined {
   const exact = SEO_ROUTES.find((route) => route.path === clean);
   if (exact) return exact;
   if (clean.startsWith("/projects/")) return undefined;
+  if (clean.startsWith("/products/")) return undefined;
   if (clean.startsWith("/blog/")) {
     const post = findPost(clean.slice("/blog/".length));
     return post ? postRoute(post) : undefined;
@@ -661,7 +778,9 @@ export function renderNoscript(route: SeoRoute): string {
 
   const matched = route.path.startsWith("/projects/")
     ? PROJECTS.find((p) => `/projects/${p.slug}` === route.path)
-    : undefined;
+    : route.path.startsWith("/products/")
+      ? PRODUCTS.find((p) => `/products/${p.slug}` === route.path)
+      : undefined;
   const liveLink = matched?.url
     ? `<p><a href="${escapeAttr(matched.url)}" rel="noopener">Visit ${escapeHtml(matched.name)}</a></p>`
     : "";

@@ -44,7 +44,7 @@ Three things to try first:
 
 Your file names, folder paths and scan results stay on your PC. Usage events and crash reports are off by default and only turn on in Settings.
 
-Download or read the guide: ${SITE}/projects/tera-sift
+Download or read the guide: ${SITE}/products/tera-sift
 
 Unsubscribe: ${SITE}/api/tera-sift-notify?unsubscribe=__ID__
 

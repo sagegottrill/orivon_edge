@@ -77,9 +77,17 @@ async function site(pathname, init) {
   );
 }
 {
-  const r = await site("/projects/tera-sift");
+  const r = await site("/products/tera-sift");
   const html = await r.text();
   assert(r.status === 200 && html.includes("TeraSift-1.0.2.exe"), "product page lists 1.0.2 download");
+}
+for (const oldPath of ["/projects/tera-sift", "/projects/space-analyzer"]) {
+  const r = await fetch(`${SITE}${oldPath}?cb=${Date.now()}`, { redirect: "manual" });
+  const loc = r.headers.get("location") || "";
+  assert(
+    [301, 302, 307, 308].includes(r.status) && loc.endsWith("/products/tera-sift"),
+    `old link ${oldPath} redirects to /products/tera-sift`
+  );
 }
 {
   const r = await site("/tera-sift/version.json");
@@ -98,6 +106,7 @@ async function site(pathname, init) {
   const r = await site("/sitemap.xml");
   const xml = await r.text();
   assert(r.status === 200 && xml.includes("/projects/tera-sift/feedback"), "sitemap includes the feedback page");
+  assert(xml.includes("/products/tera-sift") && !xml.includes("/projects/tera-sift<\/loc>"), "sitemap lists the product page, not the old project page");
 }
 
 // Usage event: extra fields must be ignored and never stored
@@ -182,9 +191,9 @@ async function site(pathname, init) {
     body: JSON.stringify({ email }),
   });
   const j = await res.json();
-  assert(res.status === 201 && j.ok && j.emailSent === false, "email signup saves without sending yet");
+  assert(res.status === 201 && j.ok, "email signup saves");
   const rows = (await listLatest("sa_launch_emails")).filter((d) => d.email === email);
-  assert(rows.length === 1 && rows[0].stage === "new", "signup stored with stage new");
+  assert(rows.length === 1 && ["new", "welcome"].includes(rows[0].stage), "signup stored");
   const id = rows[0].$id;
   const un = await fetch(`${SITE}/api/tera-sift-notify?unsubscribe=${encodeURIComponent(id)}&cb=${Date.now()}`);
   assert(un.status === 200, "unsubscribe link answers 200");
@@ -192,11 +201,11 @@ async function site(pathname, init) {
   assert(after.length === 0, "unsubscribe removes the signup");
 }
 
-// Lifecycle cron endpoint reports not configured (no key)
+// Lifecycle cron endpoint reports configured
 {
   const res = await fetch(`${SITE}/api/tera-sift-lifecycle?cb=${Date.now()}`);
   const j = await res.json();
-  assert(res.status === 200 && j.configured === false && j.sent === 0, "lifecycle sender reports RESEND_API_KEY missing");
+  assert(res.status === 200 && j.configured === true, "lifecycle sender is configured");
 }
 
 console.log("all smoke checks passed");

@@ -7,6 +7,7 @@ import Hero from "../components/Hero";
 import ProjectsCarousel from "../components/ProjectsCarousel";
 import { COMPANY } from "../lib/company";
 import { PROJECTS } from "../data/projects";
+import { PRODUCTS } from "../data/products";
 
 /** The newest case studies, shown on the home page above the trusted-by row. */
 const LATEST_SLUGS = ["dima", "carcelerate", "fleetopsx", "kiuth-website", "sos-afrika"];
@@ -15,10 +16,7 @@ const LATEST = LATEST_SLUGS.map((slug) => PROJECTS.find((p) => p.slug === slug))
 );
 
 /** The studio's own products, shown in their own section on the home page. */
-const OWN_PRODUCT_SLUGS = ["tera-sift"];
-const OWN_PRODUCTS = OWN_PRODUCT_SLUGS.map((slug) => PROJECTS.find((p) => p.slug === slug)).filter(
-    (p): p is (typeof PROJECTS)[number] => Boolean(p),
-);
+const OWN_PRODUCTS = PRODUCTS;
 
 
 const PARTNERS = [
@@ -305,7 +303,7 @@ const Home: React.FC = () => {
                         {OWN_PRODUCTS.map((product) => (
                             <Link
                                 key={product.slug}
-                                to={`/projects/${product.slug}`}
+                                to={`/products/${product.slug}`}
                                 className="group flex flex-col overflow-hidden border border-gray-200 bg-white transition-colors duration-200 hover:border-gray-900"
                             >
                                 {product.screenshot && (
@@ -508,6 +506,7 @@ const Home: React.FC = () => {
                                 {[
                                     ["About", "#about"],
                                     ["Programmes", "#programmes"],
+                                    ["Products", "/products"],
                                     ["Projects", "/projects"],
                                     ["Writing", "/blog"],
                                     ["Contact", "#contact"],

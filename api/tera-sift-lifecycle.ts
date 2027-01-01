@@ -46,7 +46,7 @@ Three things to try first:
 
 Your file names, folder paths and scan results stay on your PC. Usage events and crash reports are off by default and only turn on in Settings.
 
-Download or read the guide: ${SITE}/projects/tera-sift`,
+Download or read the guide: ${SITE}/products/tera-sift`,
   },
   day2: {
     subject: "What Windows owns — and why TeraSift will not touch it",
@@ -60,7 +60,7 @@ TeraSift never selects or deletes them. Open Cleanup and read the "Windows owns 
 
 If you are unsure about any other file, click its label or leave it alone. The app is built to make the safe choice the easy one.
 
-Read the guide: ${SITE}/projects/tera-sift`,
+Read the guide: ${SITE}/products/tera-sift`,
   },
   day7: {
     subject: "Free space without deleting the wrong thing",

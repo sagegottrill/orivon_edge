@@ -17,6 +17,7 @@ import { Menu, X, ArrowUpRight } from "lucide-react";
 const ITEMS = [
   { label: "About", to: "/#about" },
   { label: "Programmes", to: "/#programmes" },
+  { label: "Products", to: "/products" },
   { label: "Projects", to: "/projects" },
   { label: "Company", to: "/company" },
   { label: "Contact", to: "/contact" },

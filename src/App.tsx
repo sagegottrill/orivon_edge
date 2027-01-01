@@ -10,6 +10,8 @@ import JoinHub from "./pages/JoinHub";
 import Company from "./pages/Company";
 import Projects from "./pages/Projects";
 import CaseStudy from "./pages/CaseStudy";
+import Products from "./pages/Products";
+import Product from "./pages/Product";
 import TeraSiftFeedback from "./pages/TeraSiftFeedback";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
@@ -36,6 +38,8 @@ const App = () => {
             <Route path="/projects" element={<Projects />} />
             <Route path="/projects/tera-sift/feedback" element={<TeraSiftFeedback />} />
             <Route path="/projects/:slug" element={<CaseStudy />} />
+            <Route path="/products" element={<Products />} />
+            <Route path="/products/:slug" element={<Product />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="/join-hub" element={<JoinHub />} />

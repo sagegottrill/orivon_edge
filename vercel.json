@@ -9,13 +9,23 @@
   },
   "redirects": [
     {
+      "source": "/projects/tera-sift",
+      "destination": "/products/tera-sift",
+      "permanent": true
+    },
+    {
       "source": "/projects/space-analyzer",
-      "destination": "/projects/tera-sift",
+      "destination": "/products/tera-sift",
       "permanent": true
     },
     {
       "source": "/projects/space-analyzer/feedback",
       "destination": "/projects/tera-sift/feedback",
+      "permanent": true
+    },
+    {
+      "source": "/products/space-analyzer",
+      "destination": "/products/tera-sift",
       "permanent": true
     },
     {
