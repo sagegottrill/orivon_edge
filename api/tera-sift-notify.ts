@@ -31,6 +31,21 @@ function headers() {
   };
 }
 
+const hits = new Map<string, { start: number; n: number }>();
+function limited(req: VercelRequest, limit: number, windowMs: number): boolean {
+  const raw = req.headers["x-forwarded-for"];
+  const ip = (Array.isArray(raw) ? raw[0] : raw || "").split(",")[0].trim() || req.socket?.remoteAddress || "unknown";
+  const now = Date.now();
+  if (hits.size > 5000) hits.clear();
+  const entry = hits.get(ip);
+  if (!entry || now - entry.start > windowMs) {
+    hits.set(ip, { start: now, n: 1 });
+    return false;
+  }
+  entry.n += 1;
+  return entry.n > limit;
+}
+
 const WELCOME_SUBJECT = "TeraSift is ready — start with Overview";
 const WELCOME_TEXT = `Hello,
 
@@ -95,6 +110,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
+  if (limited(req, 10, 60 * 60_000)) return res.status(429).json({ error: "Too many signup attempts. Try again later." });
 
   const body = (typeof req.body === "string" ? safeParse(req.body) : req.body) ?? {};
   const email = validEmail(body.email);

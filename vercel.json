@@ -48,6 +48,14 @@
     {
       "path": "/api/tera-sift-lifecycle",
       "schedule": "0 9 * * *"
+    },
+    {
+      "path": "/api/tera-sift-retention",
+      "schedule": "30 3 * * *"
+    },
+    {
+      "path": "/api/tera-sift-uptime",
+      "schedule": "0 8 * * *"
     }
   ],
   "rewrites": [

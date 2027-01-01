@@ -24,10 +24,26 @@ const EVENTS = new Set([
   "update_checked",
 ]);
 
+const hits = new Map<string, { start: number; n: number }>();
+function limited(req: VercelRequest, limit: number, windowMs: number): boolean {
+  const raw = req.headers["x-forwarded-for"];
+  const ip = (Array.isArray(raw) ? raw[0] : raw || "").split(",")[0].trim() || req.socket?.remoteAddress || "unknown";
+  const now = Date.now();
+  if (hits.size > 5000) hits.clear();
+  const entry = hits.get(ip);
+  if (!entry || now - entry.start > windowMs) {
+    hits.set(ip, { start: now, n: 1 });
+    return false;
+  }
+  entry.n += 1;
+  return entry.n > limit;
+}
+
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
   if (!KEY) return res.status(503).json({ error: "Storage is not configured" });
+  if (limited(req, 240, 60_000)) return res.status(429).json({ error: "Too many events. Try again later." });
 
   const body = (typeof req.body === "string" ? safeParse(req.body) : req.body) ?? {};
   const event = typeof body.event === "string" ? body.event.trim() : "";

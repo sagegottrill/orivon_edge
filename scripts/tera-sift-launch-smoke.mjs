@@ -4,7 +4,7 @@
  *
  *   node scripts/tera-sift-launch-smoke.mjs
  */
-import { readFile } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -21,6 +21,14 @@ const ENDPOINT = env.VITE_APPWRITE_ENDPOINT || "https://nyc.cloud.appwrite.io/v1
 const PROJECT = env.VITE_APPWRITE_PROJECT_ID;
 const KEY = env.APPWRITE_API_KEY;
 const DB = "orivonedge";
+
+// Read expected version and size from the files that are about to deploy.
+const versionInfo = JSON.parse(
+  await readFile(path.join(ROOT, "public/tera-sift/version.json"), "utf8")
+);
+const EXPECTED_VERSION = versionInfo.version;
+const EXE_NAME = path.basename(new URL(versionInfo.url).pathname);
+const EXE_SIZE = (await stat(path.join(ROOT, "public/downloads", EXE_NAME))).size;
 
 function assert(ok, message) {
   if (!ok) throw new Error("FAIL: " + message);
@@ -79,11 +87,11 @@ async function site(pathname, init) {
 {
   const r = await site("/products/tera-sift");
   const html = await r.text();
-  assert(r.status === 200 && html.includes("TeraSift-1.0.2.exe"), "product page lists 1.0.2 download");
+  assert(r.status === 200 && html.includes(EXE_NAME), `product page lists ${EXPECTED_VERSION} download`);
 }
 for (const oldPath of ["/projects/tera-sift", "/projects/space-analyzer"]) {
   const r = await fetch(`${SITE}${oldPath}?cb=${Date.now()}`, { redirect: "manual" });
-  const loc = r.headers.get("location") || "";
+  const loc = (r.headers.get("location") || "").split("?")[0];
   assert(
     [301, 302, 307, 308].includes(r.status) && loc.endsWith("/products/tera-sift"),
     `old link ${oldPath} redirects to /products/tera-sift`
@@ -92,14 +100,14 @@ for (const oldPath of ["/projects/tera-sift", "/projects/space-analyzer"]) {
 {
   const r = await site("/tera-sift/version.json");
   const j = await r.json();
-  assert(r.status === 200 && j.version === "1.0.2", "version file is 1.0.2");
-  assert(j.url === `${SITE}/downloads/TeraSift-1.0.2.exe`, "version file points at the exe");
+  assert(r.status === 200 && j.version === EXPECTED_VERSION, `version file is ${EXPECTED_VERSION}`);
+  assert(j.url === `${SITE}/downloads/${EXE_NAME}`, "version file points at the exe");
 }
 {
-  const r = await site("/downloads/TeraSift-1.0.2.exe", { method: "GET" });
+  const r = await site(`/downloads/${EXE_NAME}`, { method: "GET" });
   const bytes = new Uint8Array(await r.arrayBuffer());
   assert(r.status === 200, "download exe answers 200");
-  assert(bytes.length === 3726336, "download exe size is 3726336");
+  assert(bytes.length === EXE_SIZE, `download exe size is ${EXE_SIZE}`);
   assert((r.headers.get("content-disposition") || "").includes("attachment"), "download is an attachment");
 }
 {
@@ -136,7 +144,7 @@ for (const oldPath of ["/projects/tera-sift", "/projects/space-analyzer"]) {
   const bad = await fetch(`${SITE}/api/tera-sift-event?cb=${Date.now()}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ event: "C:\\Users\\Smoke\\notes.txt", version: "1.0.2" }),
+    body: JSON.stringify({ event: "C:\\Users\\Smoke\\notes.txt", version: EXPECTED_VERSION }),
   });
   assert(bad.status === 400, "event endpoint rejects unknown events");
 }
